@@ -284,11 +284,11 @@ function runQuerySim(id) {
   // Update button active state
   document.querySelectorAll('.q-btn').forEach((btn, index) => {
     if (index + 1 === id) {
-      btn.classList.add('active', 'border-emerald-500/40', 'bg-graphite-950');
-      btn.classList.remove('bg-graphite-950/50', 'border-graphite-800');
+      btn.classList.add('active', 'border-emerald-500', 'bg-emerald-50/80', 'dark:bg-graphite-950');
+      btn.classList.remove('bg-slate-50', 'dark:bg-graphite-950/50', 'border-slate-200', 'dark:border-graphite-800');
     } else {
-      btn.classList.remove('active', 'border-emerald-500/40', 'bg-graphite-950');
-      btn.classList.add('bg-graphite-950/50', 'border-graphite-800');
+      btn.classList.remove('active', 'border-emerald-500', 'bg-emerald-50/80', 'dark:bg-graphite-950');
+      btn.classList.add('bg-slate-50', 'dark:bg-graphite-950/50', 'border-slate-200', 'dark:border-graphite-800');
     }
   });
 
