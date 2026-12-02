@@ -20,10 +20,15 @@ def index():
     """Render main landing page."""
     return render_template('index.html')
 
+# Set to False to restore normal AdvocatePro AI page immediately.
+ADVOCATEPRO_HIGH_TRAFFIC_MODE = True
+
 @app.route('/advocatepro-ai')
 @app.route('/advocatepro')
 def advocatepro():
-    """Render dedicated AdvocatePro AI product page."""
+    """Render AdvocatePro AI page, or HTTP 503 high-traffic notice when toggled on."""
+    if ADVOCATEPRO_HIGH_TRAFFIC_MODE:
+        return render_template('advocatepro_503.html'), 503, {'Retry-After': '300'}
     return render_template('advocatepro.html')
 
 @app.route('/videos/<path:filename>')
@@ -174,6 +179,26 @@ def contact():
         'whatsapp_number': whatsapp_number,
         'message': f'Thank you {name}! Connecting you directly to WhatsApp...'
     })
+
+@app.route('/api/advocatepro-incident', methods=['POST'])
+def advocatepro_incident():
+    """Log HTTP 503 high-traffic incidents and build alert payload for +91 79759 26279."""
+    data = request.get_json(silent=True) or {}
+    incident_id = data.get('incident_id', 'TRT-503-AP')
+    error_code = data.get('error_code', 'HTTP_503_ERR_HIGH_TRAFFIC_LOAD')
+    timestamp = data.get('timestamp', '')
+    user_notified = bool(data.get('user_notified', False))
+
+    try:
+        admin_store.log_activity(
+            action="AdvocatePro 503 High Traffic Alert",
+            user="System / Visitor" if user_notified else "Auto-Monitor",
+            details=f"Ref: {incident_id} | Code: {error_code} | Target: +91 79759 26279 | ClickedNotify: {user_notified} | Time: {timestamp}"
+        )
+    except Exception:
+        pass
+
+    return jsonify({'status': 'logged', 'incident_id': incident_id, 'target': '+91 79759 26279'})
 
 # ================= ADMIN CONSOLE & CMS CONTROLLERS =================
 

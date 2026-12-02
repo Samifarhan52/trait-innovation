@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- INSTANT ANTI-FOUC THEME HYDRATION -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('trait_theme') || 'dark';
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+      }
+    })();
+  </script>
+  <style>
+    html.dark, html.dark body { background-color: #060911 !important; color: #f8fafc !important; }
+    html.light, html.light body { background-color: #F8FAFC !important; color: #0F172A !important; }
+  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>503 Service Unavailable — TRAIT AdvocatePro AI</title>
+  {% include 'components/favicon.html' %}
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Menlo', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-[#060911] text-slate-900 dark:text-slate-100 font-sans antialiased">
+
+  <!-- Minimal Status Header -->
+  <header class="w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#0A0F1D]/80 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2 group" aria-label="TRAIT Innovation Home">
+        <img src="{{ url_for('static', filename='assets/trait-logo-light.png') }}?v=20261113"
+             alt="TRAIT Innovation"
+             class="h-8 w-auto object-contain block dark:hidden" />
+        <img src="{{ url_for('static', filename='assets/trait-logo.png') }}?v=20261113"
+             alt="TRAIT Innovation"
+             class="h-8 w-auto object-contain hidden dark:block" />
+      </a>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-[11px] font-mono font-semibold text-amber-700 dark:text-amber-400">
+        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        <span>HTTP 503 • HIGH TRAFFIC</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 503 Capacity Notice -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-12">
+    <div class="max-w-2xl w-full rounded-3xl bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+
+      <!-- Top Alert Strip -->
+      <div class="px-6 sm:px-8 py-4 bg-rose-500/10 dark:bg-rose-500/10 border-b border-rose-500/20 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 text-rose-700 dark:text-rose-400 font-mono text-xs font-bold tracking-wider uppercase">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          <span>Error 503 — Service Temporarily Unavailable</span>
+        </div>
+        <span class="font-mono text-[11px] text-slate-600 dark:text-slate-400">ERR_HIGH_TRAFFIC_LOAD</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="space-y-3">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            This page is temporarily paused due to high traffic.
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong>TRAIT AdvocatePro AI</strong> is currently experiencing unusually high concurrent demand. Automated capacity protection has temporarily halted new requests on this endpoint to preserve system stability.
+          </p>
+        </div>
+
+        <!-- Technical Error Details -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-[#070B14] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 font-mono text-xs space-y-2.5">
+          <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800/80">
+            <span class="text-slate-500 dark:text-slate-400">STATUS CODE</span>
+            <span class="font-bold text-rose-600 dark:text-rose-400">503 Service Unavailable (ERR_HIGH_TRAFFIC_LOAD)</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800/80">
+            <span class="text-slate-500 dark:text-slate-400">AFFECTED SERVICE</span>
+            <span class="text-slate-800 dark:text-slate-200">traitinnovation.com/advocatepro-ai</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800/80">
+            <span class="text-slate-500 dark:text-slate-400">INCIDENT REF</span>
+            <span id="incident-id" class="text-slate-800 dark:text-slate-200 font-semibold">TRT-503-AP</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800/80">
+            <span class="text-slate-500 dark:text-slate-400">TIMESTAMP (UTC)</span>
+            <span id="incident-time" class="text-slate-800 dark:text-slate-200">—</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2">
+            <span class="text-slate-500 dark:text-slate-400">ESCALATION LINE</span>
+            <span class="font-bold text-emerald-600 dark:text-emerald-400">+91 79759 26279</span>
+          </div>
+        </div>
+
+        <!-- Notification & Recovery Actions -->
+        <div class="rounded-2xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-500/20 p-4 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          Need priority access or want to notify our engineering desk immediately? Send this error report directly to <strong class="font-mono text-slate-900 dark:text-white">+91 79759 26279</strong>.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="notifySupportWhatsApp()" class="flex-1 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer">
+            <span>Notify Support (+91 79759 26279)</span>
+          </button>
+
+          <a href="tel:+917975926279" class="px-5 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-xs sm:text-sm border border-slate-200 dark:border-slate-700 transition-all text-center">
+            Call +91 79759 26279
+          </a>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-4 text-xs border-t border-slate-200 dark:border-slate-800/80">
+          <button onclick="window.location.reload()" class="font-mono font-semibold text-blue-600 dark:text-cyan-400 hover:underline cursor-pointer">
+            ↻ Retry Connection
+          </button>
+          <a href="/" class="font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            ← Return to TRAIT Innovation
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Minimal Status Footer -->
+  <footer class="w-full border-t border-slate-200/80 dark:border-slate-800/80 py-5 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+      <div>© 2026 TRAIT Innovation .LLP • System Status Notice</div>
+      <div>
+        <span>Engineered by <a href="https://www.elavatex.com/" target="_blank" rel="noopener" class="font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 underline underline-offset-4 transition-colors">elavateX.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const now = new Date();
+    const incidentId = 'TRT-503-' + now.getTime().toString(36).toUpperCase().slice(-6);
+    const utcString = now.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+
+    document.getElementById('incident-id').textContent = incidentId;
+    document.getElementById('incident-time').textContent = utcString;
+
+    function logIncident(triggeredByUser) {
+      try {
+        fetch('/api/advocatepro-incident', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            incident_id: incidentId,
+            error_code: 'HTTP_503_ERR_HIGH_TRAFFIC_LOAD',
+            timestamp: utcString,
+            user_notified: triggeredByUser
+          })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    // Record the 503 high-traffic hit in admin logs
+    document.addEventListener('DOMContentLoaded', () => logIncident(false));
+
+    function notifySupportWhatsApp() {
+      logIncident(true);
+      const waText =
+`*SYSTEM ALERT — HTTP 503 (High Traffic)*
+━━━━━━━━━━━━━━━━━━━━━━
+*Service:* TRAIT AdvocatePro AI
+*URL:* https://www.traitinnovation.com/advocatepro-ai
+*Error Code:* 503 (ERR_HIGH_TRAFFIC_LOAD)
+*Incident ID:* ${incidentId}
+*Time:* ${utcString}
+━━━━━━━━━━━━━━━━━━━━━━
+_Page stopped loading due to high traffic. Requesting immediate status review._`;
+
+      const waUrl = `https://api.whatsapp.com/send?phone=917975926279&text=${encodeURIComponent(waText)}`;
+      const win = window.open(waUrl, '_blank');
+      if (!win || win.closed || typeof win.closed === 'undefined') {
+        window.location.href = waUrl;
+      }
+    }
+  </script>
+
+</body>
+</html>
