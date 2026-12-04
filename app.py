@@ -15,13 +15,13 @@ def add_header(response):
     response.headers['Expires'] = '0'
     return response
 
+# Set to False to restore normal AdvocatePro AI page & hide homepage alert immediately.
+ADVOCATEPRO_HIGH_TRAFFIC_MODE = True
+
 @app.route('/')
 def index():
     """Render main landing page."""
-    return render_template('index.html')
-
-# Set to False to restore normal AdvocatePro AI page immediately.
-ADVOCATEPRO_HIGH_TRAFFIC_MODE = True
+    return render_template('index.html', advocatepro_high_traffic=ADVOCATEPRO_HIGH_TRAFFIC_MODE)
 
 @app.route('/advocatepro-ai')
 @app.route('/advocatepro')

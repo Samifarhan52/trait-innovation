@@ -1132,5 +1132,8 @@
   <script src="{{ url_for('static', filename='js/hero_orbit.js') }}"></script>
   <script src="{{ url_for('static', filename='js/background_3d.js') }}"></script>
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% if advocatepro_high_traffic %}
+    {% include 'components/advocatepro_crawl_alert.html' %}
+  {% endif %}
 </body>
 </html>
