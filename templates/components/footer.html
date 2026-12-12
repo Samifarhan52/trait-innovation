@@ -1,0 +1,93 @@
+<footer class="py-16 bg-slate-100 dark:bg-[#030611] text-slate-800 dark:text-slate-100 border-t border-slate-200/90 dark:border-slate-800/80 transition-colors duration-500">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+      
+      <!-- Brand & Vision -->
+      <div class="md:col-span-4 space-y-4">
+        <div class="flex items-center gap-3">
+          <a href="/" class="inline-block group" aria-label="TRAIT Innovation Home">
+            <img src="{{ url_for('static', filename='assets/trait-logo-light.png') }}?v=20261113" 
+                 alt="TRAIT Innovation" 
+                 class="h-9 sm:h-10 w-auto object-contain block dark:hidden group-hover:scale-105 transition-transform" />
+            <img src="{{ url_for('static', filename='assets/trait-logo.png') }}?v=20261113" 
+                 alt="TRAIT Innovation" 
+                 class="h-9 sm:h-10 w-auto object-contain hidden dark:block group-hover:scale-105 transition-transform drop-shadow-[0_0_15px_rgba(234,179,8,0.35)]" />
+          </a>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
+          Multiple Services. Specialized Solutions. Intelligent Products. Building technology and AI-driven solutions designed to solve real-world challenges.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="md:col-span-2 space-y-4">
+        <h4 class="font-display font-extrabold text-sm text-slate-900 dark:text-white uppercase tracking-wider">Navigation</h4>
+        <ul class="space-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+          <li><a href="/" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Home</a></li>
+          <li><a href="/#about" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">About Us</a></li>
+          <li><a href="/#journey-flow" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Journey Flow</a></li>
+          <li><a href="/#leadership" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Leadership</a></li>
+          <li><a href="/#solutions" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Solutions</a></li>
+          <li><a href="/#contact" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Flagship Solutions -->
+      <div class="md:col-span-3 space-y-4">
+        <h4 class="font-display font-extrabold text-sm text-slate-900 dark:text-white uppercase tracking-wider">Our Solutions</h4>
+        <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+          <li><a href="/advocatepro-ai" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">AdvocatePro AI</a></li>
+          <li><a href="/ai-customer-support" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">AI Support Agent</a></li>
+          <li><a href="/ai-data-analysis" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">AI Data Analysis Agent</a></li>
+          <li><a href="/trait-hireai" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT HireAI <span class="text-[10px] text-amber-500 font-mono">(Pending)</span></a></li>
+          <li><a href="/ai-interview-coach" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">AI Interview Coach</a></li>
+          <li><a href="/trait-event-management" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT Event Management</a></li>
+          <li><a href="/trait-ai-fashion-analytics" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT AI Fashion Analytics</a></li>
+          <li><a href="/trait-ai-aviation" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT AirportAI & Aviation</a></li>
+          <li><a href="/trait-ai-hospital" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT HospitalAI</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="md:col-span-3 space-y-4">
+        <h4 class="font-display font-extrabold text-sm text-slate-900 dark:text-white uppercase tracking-wider">Contact Us</h4>
+        <div class="space-y-3 text-xs font-medium">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-blue-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <a href="mailto:contact@traitinnovation.com" class="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">contact@traitinnovation.com</a>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-blue-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <a href="tel:+917975926279" class="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">+91 79759 26279</a>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-blue-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="text-slate-700 dark:text-slate-300">Bengaluru, India</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="pt-8 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 dark:text-slate-400 text-xs">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 text-center sm:text-left">
+        <span>© 2026 TRAIT Innovation .LLP. All rights reserved. Built to Think. Designed to Transform.</span>
+        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+        <span>Engineered by <a href="https://www.elavatex.com/" target="_blank" rel="noopener" class="font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4">elavateX.com</a></span>
+      </div>
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top" class="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-blue-600 dark:text-cyan-400 hover:scale-110 flex items-center justify-center transition-all shadow-md">
+        ↑
+      </button>
+    </div>
+
+  </div>
+</footer>

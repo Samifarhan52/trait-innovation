@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Theme initialization -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('trait_theme') || 'dark';
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+      }
+    })();
+  </script>
+  <style>
+    html.dark, html.dark body { background-color: #040814 !important; color: #ffffff !important; }
+    html.light, html.light body { background-color: #F8FAFC !important; color: #0A0F1D !important; }
+  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAIT Innovation — Enterprise AI & Technology Systems</title>
+  <meta name="description" content="TRAIT Innovation builds technology and AI-driven solutions designed to solve real-world challenges and create practical impact. Built to Think. Designed to Transform." />
+  <link rel="canonical" href="https://www.traitinnovation.com/" />
+  {% include 'components/favicon.html' %}
+  
+  <!-- Open Graph & Social Sharing Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.traitinnovation.com/" />
+  <meta property="og:site_name" content="TRAIT Innovation" />
+  <meta property="og:title" content="TRAIT Innovation — Enterprise AI & Technology Systems" />
+  <meta property="og:description" content="Enterprise AI, autonomous agent ecosystems, and intelligent software engineering built to transform businesses." />
+  <meta property="og:image" content="https://www.traitinnovation.com/static/assets/trait-logo.png" />
+  
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TRAIT Innovation — Enterprise AI & Technology Systems" />
+  <meta name="twitter:description" content="Enterprise AI, autonomous agent ecosystems, and intelligent software engineering." />
+  <meta name="twitter:image" content="https://www.traitinnovation.com/static/assets/trait-logo.png" />
+
+  <!-- Google Rich Results / Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TRAIT Innovation",
+    "url": "https://www.traitinnovation.com",
+    "logo": "https://www.traitinnovation.com/static/assets/trait-logo.png",
+    "description": "TRAIT Innovation builds enterprise AI solutions, autonomous digital systems, and custom software technologies.",
+    "slogan": "Built to Think. Designed to Transform.",
+    "knowsAbout": [
+      "Artificial Intelligence",
+      "Enterprise Software",
+      "Legal AI Analytics",
+      "Autonomous Customer Support",
+      "Data Analytics",
+      "Healthcare Technology"
+    ]
+  }
+  </script>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F0F9FF',
+              500: '#0066FF',
+              600: '#0052CC',
+              accent: '#00F0FF',
+              dark: '#040814',
+              surface: '#0A0F1D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  
+  <!-- Three.js Library CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#040814] text-[#0A0F1D] dark:text-white transition-colors duration-500 font-sans overflow-x-clip selection:bg-blue-600 selection:text-white">
+
+  <!-- 3D ENTRY REVEAL INTRO SEQUENCE (2.5s) -->
+  {% include 'components/entry_reveal.html' %}
+
+  <!-- AMBIENT TRANSPARENT FLOATING BUBBLES CANVAS ENGINE (ALL DEVICES) -->
+  <div id="background-3d-canvas-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- MAIN APPLICATION CONTENT -->
+  <div class="relative z-10">
+
+  {% include 'components/navbar.html' %}
+
+    <!-- 4. HERO SECTION -->
+    <section class="relative min-h-0 lg:min-h-[85vh] pt-4 sm:pt-12 pb-10 sm:pb-16 flex flex-col items-center justify-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-6 space-y-4 sm:space-y-6 z-20">
+          <h1 class="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] font-display text-slate-900 dark:text-white">
+            Ideas <br />
+            Technology <br />
+            <span id="hero-dynamic-text" class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 transition-all duration-300">Real Impact.</span>
+          </h1>
+
+          <p class="text-xs sm:text-base text-slate-600 dark:text-slate-300 max-w-xl font-normal leading-relaxed">
+            TRAIT Innovation builds technology and AI-driven solutions designed to solve real-world challenges and create practical impact.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+            <a href="#contact" class="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-slate-950 dark:bg-blue-600 text-white font-bold text-xs sm:text-sm shadow-xl shadow-slate-900/10 hover:bg-blue-600 dark:hover:bg-blue-500 hover:scale-105 transition-all flex items-center gap-2 uppercase tracking-wide">
+              LET'S TALK 
+            </a>
+            <a href="#solutions" class="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md font-bold text-xs sm:text-sm text-slate-800 dark:text-white hover:border-blue-500 transition-all flex items-center gap-2 uppercase tracking-wide">
+              EXPLORE
+            </a>
+          </div>
+
+          <!-- Domain Highlights -->
+          <div class="pt-4 sm:pt-6 grid grid-cols-3 gap-2 sm:gap-4 border-t border-slate-200 dark:border-slate-800/80">
+            <div>
+              <div class="text-base sm:text-xl font-extrabold font-display text-slate-900 dark:text-white">AI & Data</div>
+              <div class="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 font-mono">Solutions</div>
+            </div>
+            <div>
+              <div class="text-base sm:text-xl font-extrabold font-display text-slate-900 dark:text-white">Multi-Domain</div>
+              <div class="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 font-mono">Capabilities</div>
+            </div>
+            <div>
+              <div class="text-base sm:text-xl font-extrabold font-display text-slate-900 dark:text-white">Practical</div>
+              <div class="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 font-mono">Impact</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D Revolving Orbit centered around TRAIT 'T' -->
+        <div class="lg:col-span-6 relative flex items-center justify-center w-full mt-4 lg:mt-0">
+          
+          <!-- Handwritten Accent Annotation -->
+          <div class="absolute -top-8 right-4 hidden sm:block z-30 font-handwriting text-2xl text-blue-600 dark:text-cyan-400 transform rotate-[-6deg] leading-tight select-none">
+            Different Industries<br />A Smarter Tomorrow.
+          </div>
+
+          <div id="hero-orbit-container" class="relative w-full h-[360px] sm:h-[460px] md:h-[540px] lg:h-[600px] flex items-center justify-center select-none overflow-hidden rounded-3xl">
+            
+            <!-- SVG Network Lines -->
+            <svg id="orbit-svg-network" class="absolute inset-0 w-full h-full pointer-events-none z-10" fill="none"></svg>
+
+            <!-- Central Prominent TRAIT Emblem Badge -->
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center group cursor-pointer">
+              <div class="absolute w-[120px] h-[120px] sm:w-[260px] sm:h-[260px] md:w-[300px] md:h-[300px] rounded-full border border-blue-500/50 animate-spin pointer-events-none" style="animation-duration: 14s;"></div>
+              <div class="absolute w-[145px] h-[145px] sm:w-[300px] sm:h-[300px] md:w-[340px] md:h-[340px] rounded-full border border-dashed border-cyan-400/40 animate-spin pointer-events-none" style="animation-duration: 20s; animation-direction: reverse;"></div>
+              <div class="absolute w-28 h-28 sm:w-60 sm:h-60 md:w-68 md:h-68 bg-gradient-to-tr from-blue-600/30 via-cyan-400/25 to-indigo-500/25 blur-[35px] rounded-full pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+
+              <div class="relative w-20 h-20 sm:w-48 sm:h-48 md:w-52 md:h-52 rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 bg-slate-950/90 border-2 border-yellow-500/70 shadow-2xl shadow-yellow-500/40 backdrop-blur-md overflow-hidden group-hover:scale-105 transition-all duration-500">
+                <img src="{{ url_for('static', filename='assets/trait-emblem.png') }}?v=20261113" alt="TRAIT Innovation Central Emblem" class="w-full h-full object-contain rounded-xl sm:rounded-2xl drop-shadow-[0_0_35px_rgba(234,179,8,0.85)]" />
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-amber-400/30 to-transparent animate-scanline pointer-events-none"></div>
+              </div>
+
+              <!-- Direction Badge -->
+              <div id="orbit-direction-badge" class="absolute -bottom-6 px-3 py-0.5 sm:py-1 rounded-full bg-slate-900/90 border border-blue-500/40 text-[7.5px] sm:text-[9px] font-mono text-cyan-400 font-bold uppercase shadow-lg">
+                ORBIT: CLOCKWISE ↻
+              </div>
+            </div>
+
+            <!-- Revolving Cards Container -->
+            <div id="orbit-cards-wrapper" class="absolute inset-0 pointer-events-none z-30"></div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Domain Ticker Bar -->
+      <div class="w-full border-t border-slate-200/80 dark:border-slate-800/80 pt-4 pb-2 mt-6 sm:mt-10 bg-white/40 dark:bg-slate-950/40 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400 gap-4">
+          <div class="text-[9px] font-mono uppercase tracking-widest text-slate-400">TRUSTED BY FORWARD-THINKING BUSINESSES</div>
+          <div class="flex items-center gap-6 overflow-x-auto py-1 text-xs">
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> Innovate.</span>
+            <span>×</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg> Create.</span>
+            <span>×</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg> Automate.</span>
+            <span>×</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg> Scale.</span>
+            <span>×</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg> Transform.</span>
+            <span>×</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold">Together.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ENTERPRISE EXECUTIVE LEADERSHIP SECTION (CLEAN RESET) -->
+    <section id="leadership" class="leadership-section">
+      <div class="leadership-container">
+        
+        <!-- Header -->
+        <div class="leadership-header">
+          <div class="leadership-badge">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>THE PEOPLE BEHIND THE VISION</span>
+          </div>
+
+          <h2 class="leadership-title">
+            Leadership that turns complex ideas into <span class="leadership-title-gradient">meaningful impact.</span>
+          </h2>
+
+          <p class="leadership-subtitle">
+            Our executive leadership combines artificial intelligence, domain expertise, strategic thinking, and execution to build enterprise-grade technology solutions.
+          </p>
+        </div>
+
+        <!-- 2-Column Symmetrical Leadership Grid (Founder & CEO / Co-Founder & Director) -->
+        <div class="leadership-grid">
+          
+          <!-- CARD 01: FOUNDER & CEO -->
+          <article id="leader-card-01" class="leadership-card select-none">
+            <div class="leadership-card-inner">
+              
+              <!-- FRONT FACE -->
+              <div class="leadership-card-front">
+                <div class="leadership-front-top">
+                  <span class="leadership-num">01</span>
+                  <span class="leadership-tag">EXECUTIVE VISION</span>
+                </div>
+
+                <div class="leadership-front-center">
+                  <div class="leadership-line"></div>
+                  <h2 class="leadership-word founder-word">
+                    <span class="role-nowrap">FOUNDER</span> <span class="leadership-amp">&amp;</span> <span class="role-nowrap">CEO</span>
+                  </h2>
+                  <p class="leadership-subword">THE VISION BEHIND THE JOURNEY</p>
+                </div>
+
+                <div class="leadership-front-bottom">
+                  <span class="leadership-discover cyan">DISCOVER PROFILE →</span>
+                  <span class="leadership-hint">HOVER / TAP ⟲</span>
+                </div>
+              </div>
+
+              <!-- BACK FACE -->
+              <div class="leadership-card-back">
+                <div class="leadership-back-top">
+                  <div class="leadership-role-badge cyan">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    FOUNDER &amp; CEO
+                  </div>
+                  <span class="leadership-back-num">01</span>
+                </div>
+
+                <div class="leadership-back-body">
+                  <div class="leadership-photo-frame border-cyan">
+                    <img src="{{ url_for('static', filename='assets/leader_trisha.jpg') }}" alt="TRISHA RAY N - Founder &amp; CEO" class="leadership-photo" />
+                  </div>
+
+                  <div class="leadership-details">
+                    <h3 class="leadership-name">TRISHA RAY N</h3>
+                    <p class="leadership-role cyan">Founder and CEO of TRAIT Innovation</p>
+                    <blockquote class="leadership-quote">
+                      "Building the vision, innovation, and technology behind the company, with a focus on AI-driven solutions that solve real-world challenges."
+                    </blockquote>
+                    <div class="leadership-pills">
+                      <span class="leadership-pill">VISION</span>
+                      <span class="leadership-pill cyan">AI SOLUTIONS</span>
+                      <span class="leadership-pill purple">REAL IMPACT</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="leadership-back-bottom">
+                  <span>TRAIT INNOVATION EXECUTIVE</span>
+                  <span class="leadership-flip-hint cyan">⟲ FLIP BACK</span>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- CARD 02: CO-FOUNDER & DIRECTOR -->
+          <article id="leader-card-02" class="leadership-card select-none">
+            <div class="leadership-card-inner">
+              
+              <!-- FRONT FACE -->
+              <div class="leadership-card-front">
+                <div class="leadership-front-top">
+                  <span class="leadership-num indigo">02</span>
+                  <span class="leadership-tag indigo">STRATEGIC EXECUTION</span>
+                </div>
+
+                <div class="leadership-front-center">
+                  <div class="leadership-line indigo"></div>
+                  <h2 class="leadership-word cofounder-word">
+                    <span class="role-nowrap">CO-FOUNDER</span> <span class="leadership-amp">&amp;</span> <span class="role-nowrap">DIRECTOR</span>
+                  </h2>
+                  <p class="leadership-subword">BUILDING THE FUTURE TOGETHER</p>
+                </div>
+
+                <div class="leadership-front-bottom">
+                  <span class="leadership-discover indigo">DISCOVER PROFILE →</span>
+                  <span class="leadership-hint">HOVER / TAP ⟲</span>
+                </div>
+              </div>
+
+              <!-- BACK FACE -->
+              <div class="leadership-card-back indigo-back">
+                <div class="leadership-back-top">
+                  <div class="leadership-role-badge indigo">
+                    <span class="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse"></span>
+                    CO-FOUNDER &amp; DIRECTOR
+                  </div>
+                  <span class="leadership-back-num">02</span>
+                </div>
+
+                <div class="leadership-back-body">
+                  <div class="leadership-photo-frame border-indigo">
+                    <img src="{{ url_for('static', filename='assets/leader_nanjunda.jpg') }}" alt="NANJUNDA RAYA GV - Co-Founder &amp; Director" class="leadership-photo" />
+                  </div>
+
+                  <div class="leadership-details">
+                    <h3 class="leadership-name">NANJUNDA RAYA GV</h3>
+                    <p class="leadership-role indigo">Co-Founder and Director of TRAIT Innovation</p>
+                    <blockquote class="leadership-quote">
+                      "Supporting the company’s strategic direction, growth, and long-term vision while helping build a strong foundation for sustainable innovation."
+                    </blockquote>
+                    <div class="leadership-pills">
+                      <span class="leadership-pill">STRATEGY</span>
+                      <span class="leadership-pill indigo">GROWTH</span>
+                      <span class="leadership-pill amber">SUSTAINABLE INNOVATION</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="leadership-back-bottom">
+                  <span>TRAIT INNOVATION EXECUTIVE</span>
+                  <span class="leadership-flip-hint indigo">⟲ FLIP BACK</span>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+          
+
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-center w-full">
+          <div class="font-handwriting text-2xl text-amber-500 dark:text-amber-400 italic text-center">
+            "Technology moves forward because of people who care."
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5B. WHAT IS TRAIT INNOVATION SECTION -->
+    <section id="about" class="py-24 relative bg-slate-50/70 dark:bg-[#070C1A]/80 border-t border-slate-200/80 dark:border-slate-800/80 transition-colors duration-500">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Column: Narrative & Differentiators -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-500/30 text-blue-600 dark:text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500 dark:bg-cyan-400 animate-pulse"></span>
+              WHAT IS TRAIT INNOVATION
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-extrabold font-display text-slate-900 dark:text-white leading-tight">
+              Autonomous Intelligence Built for the <br />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-400">Physical &amp; Digital Enterprise</span>
+            </h2>
+
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              TRAIT Innovation is an advanced multi-agent AI and enterprise technology company. We engineer specialized domain intelligence platforms designed to integrate directly with business databases, live operational telemetry, and mission-critical workflows.
+            </p>
+
+            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Unlike generic chat tools or fragmented point software, TRAIT deploys interconnected, purpose-built AI solutions: assisting legal workflows, automating 24/7 customer support, extracting strategic data insights, streamlining recruitment journeys, forecasting fashion trends, analyzing aviation telemetry, and supporting healthcare facilities.
+            </p>
+
+            <!-- 3 Core Differentiator Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center font-mono font-bold text-xs mb-2">01</div>
+                <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase font-display">Multi-Agent Synergy</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-normal">Coordinated domain models verify cross-functional information and automate multi-step operations.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-mono font-bold text-xs mb-2">02</div>
+                <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase font-display">Human Oversight</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-normal">AI handles routine inquiries and heavy analytics, routing critical decisions to qualified professionals.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="w-8 h-8 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-mono font-bold text-xs mb-2">03</div>
+                <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase font-display">Enterprise Security</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-normal">Client data is securely isolated with role-based access control, encrypted storage, and governance.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Multi-Tier Architecture Showcase -->
+          <div class="lg:col-span-5">
+            <div class="p-6 rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-cyan-500/30 shadow-2xl backdrop-blur-xl space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                  <span class="font-mono text-xs font-bold text-slate-900 dark:text-white">TRAIT ARCHITECTURE KERNEL</span>
+                </div>
+                <span class="font-mono text-[10px] text-blue-600 dark:text-cyan-400 font-bold">ENTERPRISE STACK</span>
+              </div>
+
+              <!-- Tier 3: Action & Presentation -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between text-xs font-mono font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+                  <span>TIER 03 // INTERFACE &amp; ACTION</span>
+                  <span class="text-blue-600 dark:text-cyan-400">&lt;50ms Response</span>
+                </div>
+                <div class="flex flex-wrap gap-2 text-[11px]">
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-cyan-400 font-semibold">Executive Dashboards</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-semibold">Omnichannel APIs</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 font-semibold">Human Inboxes</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Neural Orchestration -->
+              <div class="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-500/30">
+                <div class="flex items-center justify-between text-xs font-mono font-bold text-blue-600 dark:text-cyan-400 mb-1.5">
+                  <span>TIER 02 // DOMAIN AI ORCHESTRATION</span>
+                  <span class="text-emerald-500 font-bold">Active</span>
+                </div>
+                <div class="flex flex-wrap gap-2 text-[11px]">
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-semibold">AdvocatePro NLP</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-semibold">Support Ticket Agent</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-semibold">Aviation Telemetry</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-semibold">Fashion Vision AI</span>
+                </div>
+              </div>
+
+              <!-- Tier 1: Unified Enterprise Data Layer -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between text-xs font-mono font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+                  <span>TIER 01 // TELEMETRY &amp; DATA SECURITY</span>
+                  <span class="text-cyan-400 font-bold">Encrypted</span>
+                </div>
+                <div class="flex flex-wrap gap-2 text-[11px]">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">SQL / Vector Stores</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">IoT &amp; Flight Sensors</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">Isolated VPC Clusters</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5C. THE ENTERPRISE JOURNEY FLOW ("HOW TRAIT HELPS") -->
+    <section id="journey-flow" class="py-24 relative bg-white dark:bg-[#040814] border-t border-slate-200/80 dark:border-slate-800/80 transition-colors duration-500">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-500/30 text-cyan-600 dark:text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+            HOW TRAIT HELPS ENTERPRISES
+          </div>
+
+          <h2 class="text-3xl sm:text-5xl font-extrabold font-display text-slate-900 dark:text-white leading-tight">
+            The Enterprise Journey Flow: <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-400">From Ingestion to Autonomous Scale</span>
+          </h2>
+
+          <p class="text-slate-600 dark:text-slate-300 text-sm max-w-2xl mx-auto leading-relaxed">
+            A structured, four-phase transformation methodology engineered to integrate seamlessly with existing business systems, streamline repetitive work, and deliver measurable operational clarity.
+          </p>
+        </div>
+
+        <!-- 4 Journey Phase Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Phase 01: Audit, Ingestion & Telemetry -->
+          <div class="journey-card-modern group">
+            <div class="journey-media-frame">
+              <img src="{{ url_for('static', filename='assets/journey/step1-ingestion.jpg') }}" alt="Phase 01: Data Ingestion & Telemetry" class="journey-media-img" loading="lazy" />
+              <div class="journey-phase-pill">PHASE 01 • INGESTION</div>
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-1 space-y-4">
+              <div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors">
+                  01. Ingestion &amp; System Integration
+                </h3>
+                <div class="mt-2 text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wide font-mono">
+                  HOW IT HELPS YOUR BUSINESS
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  Seamlessly connects to your existing SQL datastores, live aviation telemetry, support help desks, and CRM pipelines with zero workflow downtime.
+                </p>
+              </div>
+              <ul class="text-[11px] text-slate-500 dark:text-slate-400 space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <li class="flex items-center gap-1.5"><span class="text-cyan-400">✓</span> In-Memory Analytical Ingestion</li>
+                <li class="flex items-center gap-1.5"><span class="text-cyan-400">✓</span> Real-Time Operational Telemetry</li>
+                <li class="flex items-center gap-1.5"><span class="text-cyan-400">✓</span> Encrypted Vector &amp; Knowledge Stores</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 02: Custom Orchestration -->
+          <div class="journey-card-modern group">
+            <div class="journey-media-frame">
+              <img src="{{ url_for('static', filename='assets/journey/step2-neural-orchestration.jpg') }}" alt="Phase 02: Custom Orchestration" class="journey-media-img" loading="lazy" />
+              <div class="journey-phase-pill text-indigo-400 border-indigo-400/30">PHASE 02 • ORCHESTRATION</div>
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-1 space-y-4">
+              <div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white group-hover:text-indigo-400 transition-colors">
+                  02. Custom AI Orchestration
+                </h3>
+                <div class="mt-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide font-mono">
+                  HOW IT HELPS YOUR BUSINESS
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  Configures specialized domain models aligned with your company's proprietary SOPs, compliance rules, and workflows for dependable accuracy.
+                </p>
+              </div>
+              <ul class="text-[11px] text-slate-500 dark:text-slate-400 space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <li class="flex items-center gap-1.5"><span class="text-indigo-400">✓</span> Domain Clause &amp; Risk Detection</li>
+                <li class="flex items-center gap-1.5"><span class="text-indigo-400">✓</span> Multi-Agent Verification Flow</li>
+                <li class="flex items-center gap-1.5"><span class="text-indigo-400">✓</span> Structured Compliance Rubrics</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 03: Human-in-the-Loop Synergy -->
+          <div class="journey-card-modern group">
+            <div class="journey-media-frame">
+              <img src="{{ url_for('static', filename='assets/journey/step3-human-robot-collab.jpg') }}" alt="Phase 03: Human-in-the-Loop Synergy" class="journey-media-img" loading="lazy" />
+              <div class="journey-phase-pill text-emerald-400 border-emerald-400/30">PHASE 03 • COLLABORATION</div>
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-1 space-y-4">
+              <div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white group-hover:text-emerald-400 transition-colors">
+                  03. Human-in-the-Loop Synergy
+                </h3>
+                <div class="mt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide font-mono">
+                  HOW IT HELPS YOUR BUSINESS
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  Autonomous agents handle repetitive computational queries, escalating complex situations to human specialists with organized context.
+                </p>
+              </div>
+              <ul class="text-[11px] text-slate-500 dark:text-slate-400 space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <li class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Low-Latency Telemetry Monitoring</li>
+                <li class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Complete Audit &amp; Verification Trails</li>
+                <li class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Smooth Specialist Escalation</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 04: Continuous Autonomous Scale -->
+          <div class="journey-card-modern group">
+            <div class="journey-media-frame">
+              <img src="{{ url_for('static', filename='assets/journey/step4-autonomous-scale.jpg') }}" alt="Phase 04: Continuous Autonomous Scale" class="journey-media-img" loading="lazy" />
+              <div class="journey-phase-pill text-amber-400 border-amber-400/30">PHASE 04 • SCALE</div>
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-1 space-y-4">
+              <div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white group-hover:text-amber-400 transition-colors">
+                  04. Continuous Scale &amp; Optimization
+                </h3>
+                <div class="mt-2 text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide font-mono">
+                  HOW IT HELPS YOUR BUSINESS
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  Your platform continuously refines its performance across every operational cycle, delivering sustainable productivity and insights.
+                </p>
+              </div>
+              <ul class="text-[11px] text-slate-500 dark:text-slate-400 space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <li class="flex items-center gap-1.5"><span class="text-amber-400">✓</span> Resilient Automated Data Pipelines</li>
+                <li class="flex items-center gap-1.5"><span class="text-amber-400">✓</span> Predictive Capacity Planning</li>
+                <li class="flex items-center gap-1.5"><span class="text-amber-400">✓</span> High-Availability Enterprise Infrastructure</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. FLAGSHIP SOLUTIONS SHOWCASE GRID (9 bespoke cards with unique visual identities) -->
+    <section id="solutions" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-mono text-blue-600 dark:text-cyan-400 font-bold uppercase tracking-widest">TRAIT ECOSYSTEM</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 dark:text-white">Flagship Technology Solutions</h2>
+          <p class="text-slate-600 dark:text-slate-300 text-sm">Consistent TRAIT brand design system with purpose-built creative visual personalities for each industry.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Solution 1: AdvocatePro AI -->
+          <div class="p-8 rounded-3xl glass-panel hover:border-slate-400 dark:hover:border-cyan-400 transition-all group shadow-xl flex flex-col justify-between border-l-4 border-l-blue-600 relative overflow-hidden">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center border border-blue-200 dark:border-blue-500/30 mb-6 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l9-4 9 4v6c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V6z"/></svg>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">1. AdvocatePro AI</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-cyan-400 text-[10px] font-mono font-bold">LEGAL TECH</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-4">
+                AI-powered legal intelligence and workflow assistance. Supports legal research, document analysis, case management, and legal workflows with human-in-the-loop review.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="/advocatepro-ai" class="text-xs font-mono font-bold text-blue-600 dark:text-cyan-400 hover:underline">EXPLORE SERVICE </a>
+              <a href="#contact" class="text-xs font-mono text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Contact</a>
+            </div>
+          </div>
+
+          <!-- Solution 2: AI Customer Support Agent -->
+          <div class="p-8 rounded-3xl glass-panel hover:border-cyan-400 transition-all group shadow-xl flex flex-col justify-between border-l-4 border-l-cyan-400 relative overflow-hidden">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center border border-cyan-200 dark:border-cyan-500/30 mb-6 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">2. AI Support Agent</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 text-[10px] font-mono font-bold">AUTOMATION</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-4">
+                Handles customer inquiries, support tickets, FAQ automation, and intelligent human escalation with 24/7 responsiveness.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="/ai-customer-support" class="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 hover:underline">EXPLORE SERVICE </a>
+              <a href="#contact" class="text-xs font-mono text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Contact</a>
+            </div>
+          </div>
+
+          <!-- Solution 3: AI Data Analysis Agent -->
+          <div class="p-8 rounded-3xl glass-panel hover:border-emerald-400 transition-all group shadow-xl flex flex-col justify-between border-l-4 border-l-emerald-500 relative overflow-hidden">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200 dark:border-emerald-500/30 mb-6 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">3. AI Data Agent</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-bold">ANALYTICS</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-4">
+                Analyzes enterprise databases, generates automated executive visual reports, and turns raw metrics into actionable operational recommendations.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="/ai-data-analysis" class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 hover:underline">EXPLORE SERVICE </a>
+              <a href="#contact" class="text-xs font-mono text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Contact</a>
+            </div>
+          </div>
+
+          <!-- Solution 4: TRAIT HireAI -->
+          <div class="p-8 rounded-3xl glass-panel hover:border-orange-400 transition-all group shadow-xl flex flex-col justify-between border-l-4 border-l-orange-500 relative overflow-hidden">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 flex items-center justify-center border border-orange-200 dark:border-orange-500/30 mb-6 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">4. TRAIT HireAI</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950 text-orange-600 dark:text-orange-400 text-[10px] font-mono font-bold">HR TECH</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-4">
+                End-to-end recruitment technology matching talent sourcing, candidate screening, skill assessments, and hiring workflow management.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="/trait-hireai" class="text-xs font-mono font-bold text-orange-600 dark:text-orange-400 hover:underline">EXPLORE SERVICE </a>
+              <a href="#contact" class="text-xs font-mono text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Contact</a>
+            </div>
+          </div>
+
+          <!-- Solution 5: AI Interview Coach -->
+          <div class="p-8 rounded-3xl glass-panel hover:border-indigo-400 transition-all group shadow-xl flex flex-col justify-between border-l-4 border-l-indigo-600 relative overflow-hidden">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-200 dark:border-indigo-500/30 mb-6 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">5. AI Interview Coach</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-[10px] font-mono font-bold">COACHING</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-4">
+                Interactive interview simulation conducting realistic technical and behavioral mock sessions with structured feedback reports.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="/ai-interview-coach" class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 hover:underline">EXPLORE SERVICE </a>
+              <a href="#contact" class="text-xs font-mono text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Contact</a>
+            </div>
+          </div>
+
+          <!-- Solution 6: TRAIT Event Management -->
+          <div class="p-8 rounded-3xl glass-panel hover:border-rose-400 transition-all group shadow-xl flex flex-col justify-between border-l-4 border-l-rose-500 relative overflow-hidden bg-gradient-to-b from-white to-rose-50/20 dark:from-[#0A0F1D] dark:to-rose-950/10">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center border border-rose-200 dark:border-rose-500/30 mb-6 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">6. TRAIT Event Mgmt</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 text-[10px] font-mono font-bold">EVENTS</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-4">
+                End-to-end event service covering corporate galas, weddings, family functions, and college conventions — managing planning, logistics, and production.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="/trait-event-management" class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400 hover:underline">EXPLORE SERVICE </a>
+              <a href="#contact" class="text-xs font-mono text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Contact</a>
+            </div>
+          </div>
+
+          <!-- Solution 7: TRAIT AI Fashion Analytics -->
+          <div class="p-8 rounded-3xl glass-panel hover:border-fuchsia-400 transition-all group shadow-xl flex flex-col justify-between border-l-4 border-l-fuchsia-600 relative overflow-hidden bg-gradient-to-b from-white to-fuchsia-50/20 dark:from-[#0A0F1D] dark:to-fuchsia-950/10">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-fuchsia-50 dark:bg-fuchsia-950/60 text-fuchsia-600 dark:text-fuchsia-400 flex items-center justify-center border border-fuchsia-200 dark:border-fuchsia-500/30 mb-6 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400 transition-colors">7. AI Fashion Analytics</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-50 dark:bg-fuchsia-950 text-fuchsia-600 dark:text-fuchsia-400 text-[10px] font-mono font-bold">NEW • FASHION TECH</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-4">
+                Predictive AI analytics for the fashion industry — trend forecasting, demand intelligence, customer behavior modeling, and inventory optimization.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="/trait-ai-fashion-analytics" class="text-xs font-mono font-bold text-fuchsia-600 dark:text-fuchsia-400 hover:underline">EXPLORE SERVICE </a>
+              <a href="#contact" class="text-xs font-mono text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Contact</a>
+            </div>
+          </div>
+
+          <!-- Solution 8: TRAIT AI Aviation -->
+          <div class="p-8 rounded-3xl glass-panel hover:border-cyan-400 transition-all group shadow-xl flex flex-col justify-between border-l-4 border-l-cyan-500 relative overflow-hidden bg-gradient-to-b from-white to-cyan-50/20 dark:from-[#0A0F1D] dark:to-cyan-950/10">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center border border-cyan-200 dark:border-cyan-500/30 mb-6 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">8. TRAIT AI Aviation</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 text-[10px] font-mono font-bold">UNIFIED SERVICE</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-4">
+                Unified aviation intelligence combining Airport AI and Aviation Analytics — terminal passenger flow, baggage logistics, flight telemetry, and delay forecasting.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="/trait-ai-aviation" class="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 hover:underline">EXPLORE SERVICE </a>
+              <a href="#contact" class="text-xs font-mono text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Contact</a>
+            </div>
+          </div>
+
+          <!-- Solution 9: TRAIT AI Hospital -->
+          <div class="p-8 rounded-3xl glass-panel hover:border-emerald-400 transition-all group shadow-xl flex flex-col justify-between border-l-4 border-l-emerald-600 relative overflow-hidden bg-gradient-to-b from-white to-emerald-50/20 dark:from-[#0A0F1D] dark:to-emerald-950/10">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200 dark:border-emerald-500/30 mb-6 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L5.6 15.12a2 2 0 00-1.022.547l-1.4 1.4A2 2 0 004 20.283M15 11A3 3 0 119 11a3 3 0 016 0z"/></svg>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">9. TRAIT AI Hospital</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-bold">NEW • HEALTHCARE AI</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-4">
+                Healthcare operational intelligence — patient flow analytics, bed capacity planning, ER queue management, clinical workflow support, and resource allocation.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="/trait-ai-hospital" class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 hover:underline">EXPLORE SERVICE </a>
+              <a href="#contact" class="text-xs font-mono text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Contact</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. WHY CHOOSE US -->
+    <section id="why-us" class="py-20 bg-slate-100/70 dark:bg-slate-950/70 border-y border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-mono text-blue-600 dark:text-cyan-400 font-bold uppercase tracking-widest">OUR APPROACH</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 dark:text-white">Why Choose TRAIT</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          
+          <div class="p-6 rounded-3xl glass-panel space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center border border-blue-200 dark:border-blue-500/30">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <h3 class="font-bold font-display text-base uppercase text-slate-900 dark:text-white">01 — Innovation-First Thinking</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              TRAIT focuses on identifying meaningful problems and applying modern technology and AI to develop practical solutions.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl glass-panel space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center border border-blue-200 dark:border-blue-500/30">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="font-bold font-display text-base uppercase text-slate-900 dark:text-white">02 — Practical Technology</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Technology developed with real-world use cases and practical outcomes in mind, addressing genuine needs.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl glass-panel space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center border border-blue-200 dark:border-blue-500/30">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            </div>
+            <h3 class="font-bold font-display text-base uppercase text-slate-900 dark:text-white">03 — Multi-Industry Capability</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              TRAIT works across AI, legal tech, HR, fashion analytics, aviation, healthcare, events, customer support, and data analytics.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl glass-panel space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center border border-blue-200 dark:border-blue-500/30">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            </div>
+            <h3 class="font-bold font-display text-base uppercase text-slate-900 dark:text-white">04 — Human-Centered Solutions</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Technology supporting decision-making while keeping people involved in review, decisions, and workflows.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. FREQUENTLY ASKED QUESTIONS -->
+    <section id="faq" class="py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-16 space-y-4">
+          <span class="text-xs font-mono text-blue-600 dark:text-cyan-400 font-bold uppercase tracking-widest">GOT QUESTIONS?</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 dark:text-white">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-4">
+          
+          <div class="faq-item rounded-3xl glass-panel p-6 cursor-pointer">
+            <div class="faq-btn flex justify-between items-center font-bold text-base text-slate-900 dark:text-white">
+              <span>What does TRAIT Innovation do?</span>
+              <span class="faq-icon text-blue-600 dark:text-cyan-400 text-xl transition-transform">▼</span>
+            </div>
+            <div class="faq-answer hidden mt-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
+              TRAIT Innovation builds AI-powered, data-driven and digital technology solutions designed to address real-world challenges across different industries and use cases.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-3xl glass-panel p-6 cursor-pointer">
+            <div class="faq-btn flex justify-between items-center font-bold text-base text-slate-900 dark:text-white">
+              <span>What industries does TRAIT work with?</span>
+              <span class="faq-icon text-blue-600 dark:text-cyan-400 text-xl transition-transform">▼</span>
+            </div>
+            <div class="faq-answer hidden mt-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
+              TRAIT works across artificial intelligence, legal tech, HR, fashion analytics, aviation, healthcare, event management, customer support, and data analytics.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-3xl glass-panel p-6 cursor-pointer">
+            <div class="faq-btn flex justify-between items-center font-bold text-base text-slate-900 dark:text-white">
+              <span>What kind of technology solutions does TRAIT build?</span>
+              <span class="faq-icon text-blue-600 dark:text-cyan-400 text-xl transition-transform">▼</span>
+            </div>
+            <div class="faq-answer hidden mt-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
+              TRAIT develops solutions such as AdvocatePro AI, AI Support Agent, AI Data Agent, TRAIT HireAI, AI Interview Coach, TRAIT Event Management, TRAIT AI Fashion Analytics, TRAIT AI Aviation, and TRAIT AI Hospital.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-3xl glass-panel p-6 cursor-pointer">
+            <div class="faq-btn flex justify-between items-center font-bold text-base text-slate-900 dark:text-white">
+              <span>Can businesses discuss custom technology solutions?</span>
+              <span class="faq-icon text-blue-600 dark:text-cyan-400 text-xl transition-transform">▼</span>
+            </div>
+            <div class="faq-answer hidden mt-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
+              Yes. TRAIT's focus is on applying technology to real-world problems, so businesses and organizations can discuss their specific requirements and explore suitable technology solutions.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-3xl glass-panel p-6 cursor-pointer">
+            <div class="faq-btn flex justify-between items-center font-bold text-base text-slate-900 dark:text-white">
+              <span>How can I get in touch with TRAIT?</span>
+              <span class="faq-icon text-blue-600 dark:text-cyan-400 text-xl transition-transform">▼</span>
+            </div>
+            <div class="faq-answer hidden mt-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
+              Visitors can use the "Let's Talk" / contact option on the website to start a conversation with the TRAIT Innovation team.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. FINAL CALL TO ACTION -->
+    <section id="contact" class="py-24 relative overflow-hidden bg-slate-50 dark:bg-[#040814] text-slate-900 dark:text-white border-t border-slate-200/90 dark:border-slate-800/80 transition-colors duration-500">
+      
+      <div class="absolute top-1/4 left-10 w-96 h-96 bg-blue-600/10 dark:bg-blue-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950/80 border border-blue-200 dark:border-cyan-500/40 text-[10px] sm:text-xs font-mono text-blue-600 dark:text-cyan-400 font-bold uppercase tracking-widest">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-cyan-400 animate-ping"></span>
+            LET'S WORK TOGETHER
+          </div>
+
+          <h2 class="text-4xl sm:text-5xl font-black font-display tracking-tight leading-[1.1]">
+            Ready to Discuss <br />
+            Your Next <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-cyan-400 dark:via-blue-400 dark:to-purple-400">Solution?</span>
+          </h2>
+
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-lg">
+            Whether you are looking to deploy one of our flagship services or discuss custom technology requirements, our team is ready to collaborate with you.
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs font-medium">
+            <a href="mailto:contact@traitinnovation.com" class="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">
+              <svg class="w-4 h-4 text-blue-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>contact@traitinnovation.com</span>
+            </a>
+            <a href="tel:+917975926279" class="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">
+              <svg class="w-4 h-4 text-blue-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span>+91 79759 26279</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="glass-panel p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-cyan-500/30 shadow-2xl relative overflow-hidden">
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-[10px] font-mono font-bold uppercase mb-1 text-slate-700 dark:text-slate-300">Your Full Name</label>
+                <input type="text" id="contact-name" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-cyan-400" placeholder="John Doe" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono font-bold uppercase mb-1 text-slate-700 dark:text-slate-300">Email Address</label>
+                <input type="email" id="contact-email" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-cyan-400" placeholder="john@example.com" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono font-bold uppercase mb-1 text-slate-700 dark:text-slate-300">Service Area of Interest</label>
+                <select id="contact-service" class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-cyan-400">
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="AdvocatePro AI">AdvocatePro AI</option>
+                  <option value="AI Customer Support Agent">AI Customer Support Agent</option>
+                  <option value="AI Data Analysis Agent">AI Data Analysis Agent</option>
+                  <option value="TRAIT HireAI">TRAIT HireAI</option>
+                  <option value="AI Interview Coach">AI Interview Coach</option>
+                  <option value="TRAIT Event Management">TRAIT Event Management</option>
+                  <option value="TRAIT AI Fashion Analytics">TRAIT AI Fashion Analytics</option>
+                  <option value="TRAIT AI Aviation">TRAIT AI Aviation</option>
+                  <option value="TRAIT AI Hospital">TRAIT AI Hospital</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono font-bold uppercase mb-1 text-slate-700 dark:text-slate-300">Your Message</label>
+                <textarea id="contact-message" rows="3" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-cyan-400" placeholder="Tell us about your requirements..."></textarea>
+              </div>
+              <button type="submit" class="w-full py-4 rounded-2xl bg-slate-950 dark:bg-blue-600 hover:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold font-display text-xs uppercase tracking-wider transition-all shadow-xl flex items-center justify-center gap-2">
+                <span>SEND MESSAGE ↗</span>
+              </button>
+              <div id="contact-response" class="text-xs font-mono text-center pt-1"></div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 bg-slate-100 dark:bg-[#030611] text-slate-800 dark:text-slate-100 border-t border-slate-200/90 dark:border-slate-800/80 transition-colors duration-500">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+          
+          <div class="md:col-span-4 space-y-4">
+            <div class="flex items-center gap-3">
+              <a href="/" class="inline-block group" aria-label="TRAIT Innovation Home">
+                <img src="{{ url_for('static', filename='assets/trait-logo-light.png') }}?v=20261113" 
+                     alt="TRAIT Innovation" 
+                     class="h-9 sm:h-10 w-auto object-contain block dark:hidden group-hover:scale-105 transition-transform" />
+                <img src="{{ url_for('static', filename='assets/trait-logo.png') }}?v=20261113" 
+                     alt="TRAIT Innovation" 
+                     class="h-9 sm:h-10 w-auto object-contain hidden dark:block group-hover:scale-105 transition-transform drop-shadow-[0_0_15px_rgba(234,179,8,0.35)]" />
+              </a>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
+              Building technology and AI-driven solutions designed to solve real-world challenges and create practical impact.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 space-y-4">
+            <h4 class="font-display font-extrabold text-sm text-slate-900 dark:text-white uppercase tracking-wider">Navigation</h4>
+            <ul class="space-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+              <li><a href="#" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Home</a></li>
+              <li><a href="#leadership" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Leadership</a></li>
+              <li><a href="#solutions" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Solutions</a></li>
+              <li><a href="#why-us" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Why Choose Us</a></li>
+              <li><a href="#faq" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">FAQ</a></li>
+              <li><a href="#contact" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-4">
+            <h4 class="font-display font-extrabold text-sm text-slate-900 dark:text-white uppercase tracking-wider">Our Solutions</h4>
+            <ul class="space-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+              <li><a href="/advocatepro-ai" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">AdvocatePro AI</a></li>
+              <li><a href="/ai-customer-support" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">AI Support Agent</a></li>
+              <li><a href="/ai-data-analysis" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">AI Data Agent</a></li>
+              <li><a href="/trait-hireai" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT HireAI</a></li>
+              <li><a href="/trait-event-management" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT Event Management</a></li>
+              <li><a href="/trait-ai-fashion-analytics" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT AI Fashion Analytics</a></li>
+              <li><a href="/trait-ai-aviation" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT AI Aviation</a></li>
+              <li><a href="/trait-ai-hospital" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">TRAIT AI Hospital</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-4">
+            <h4 class="font-display font-extrabold text-sm text-slate-900 dark:text-white uppercase tracking-wider">Contact Us</h4>
+            <div class="space-y-3 text-xs font-medium">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-blue-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <a href="mailto:contact@traitinnovation.com" class="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">contact@traitinnovation.com</a>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-blue-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <a href="tel:+917975926279" class="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">+91 79759 26279</a>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-blue-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span class="text-slate-700 dark:text-slate-300">Bengaluru, India</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-8 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 dark:text-slate-400 text-xs">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 text-center sm:text-left">
+            <span>© 2026 TRAIT Innovation .LLP. All rights reserved. Built to Think. Designed to Transform.</span>
+            <span class="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+            <span>Engineered by <a href="https://www.elavatex.com/" target="_blank" rel="noopener" class="font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4">elavateX.com</a></span>
+          </div>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top" class="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-blue-600 dark:text-cyan-400 hover:scale-110 flex items-center justify-center transition-all shadow-md">
+            ↑
+          </button>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- FLOATING AI CHATBOT WIDGET -->
+  <div id="chatbot-container" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end pointer-events-none select-none">
+    <div id="chatbot-popover" class="opacity-0 translate-y-4 scale-95 pointer-events-none transition-all duration-300 ease-out mb-3 w-[calc(100vw-2rem)] max-w-sm sm:w-96 rounded-3xl bg-white/95 dark:bg-[#0A0F1D]/95 border border-slate-200/90 dark:border-cyan-500/30 backdrop-blur-xl shadow-2xl p-5 sm:p-6 text-slate-900 dark:text-white text-left relative overflow-hidden">
+      <button id="chatbot-close-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs font-bold w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center transition-colors">
+        ✕
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-400 via-blue-600 to-purple-600 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <h4 class="font-display font-extrabold text-sm text-slate-900 dark:text-white">AI BUDDY</h4>
+          <div class="flex items-center gap-1.5 text-[10px] font-mono text-emerald-500 dark:text-cyan-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>TRAIT AI ASSISTANT</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/90 border border-slate-200/80 dark:border-slate-800 space-y-3 relative">
+        <div class="text-xs font-mono font-bold text-blue-600 dark:text-cyan-400 uppercase tracking-wider">Coming Soon</div>
+        <p id="chatbot-typing-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-normal min-h-[44px]">
+          Our AI assistant is currently being trained.<br />We'll be ready to help you soon.
+        </p>
+      </div>
+    </div>
+
+    <button id="chatbot-trigger-btn" class="pointer-events-auto group relative flex flex-col items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full sm:rounded-2xl bg-white dark:bg-[#0A1020] text-slate-900 dark:text-white shadow-2xl border border-slate-200 dark:border-cyan-500/30 hover:scale-105 transition-all">
+      <span class="absolute top-0.5 right-0.5 sm:top-1.5 sm:right-1.5 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-[#0A1020] shadow-sm">
+        <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75"></span>
+      </span>
+      <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center relative mt-0 sm:mt-0.5">
+        <svg class="w-full h-full text-slate-700 dark:text-slate-200" viewBox="0 0 32 32" fill="none">
+          <line x1="16" y1="8" x2="16" y2="4" stroke="currentColor" stroke-width="2"/>
+          <circle cx="16" cy="3" r="2" class="fill-cyan-400"/>
+          <rect x="5" y="8" width="22" height="15" rx="6" fill="currentColor" opacity="0.1" stroke="currentColor" stroke-width="2"/>
+          <rect x="8" y="11" width="16" height="9" rx="4" class="fill-slate-900 dark:fill-slate-950"/>
+          <circle cx="12" cy="15" r="1.8" class="fill-cyan-400"/>
+          <circle cx="20" cy="15" r="1.8" class="fill-cyan-400"/>
+        </svg>
+      </div>
+      <span class="hidden sm:inline-block text-[8px] sm:text-[9px] font-extrabold font-mono tracking-wider uppercase mt-0.5">
+        <span class="text-purple-600 dark:text-cyan-400">AI</span> <span class="text-slate-800 dark:text-slate-200">BUDDY</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- SCRIPT INCLUDES -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="{{ url_for('static', filename='js/leadership_story.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/hero_orbit.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/background_3d.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Theme initialization -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('trait_theme') || 'dark';
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+      }
+    })();
+  </script>
+  <style>
+    html.dark, html.dark body { background-color: #040814 !important; color: #ffffff !important; }
+    html.light, html.light body { background-color: #F8FAFC !important; color: #0A0F1D !important; }
+  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Customer Support Agent — Customer Experience | TRAIT Innovation</title>
+  <meta name="description" content="The AI Customer Support Agent automates routine customer interactions and supports questions, FAQs, requests, tickets and escalation workflows." />
+  {% include 'components/favicon.html' %}
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            petrol: {
+              50: '#F0F7FA',
+              100: '#DDEEF5',
+              700: '#0F3A4B',
+              800: '#0A2B38',
+              900: '#061E29',
+              950: '#04131B'
+            },
+            cyan: {
+              400: '#00F0FF',
+              500: '#00E5FF',
+            },
+            aqua: {
+              400: '#38BDF8',
+              500: '#0284C7',
+            },
+            coral: {
+              400: '#FF7E5F',
+              500: '#FF6B4A',
+              600: '#E05338'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Menlo', 'monospace']
+          },
+          animation: {
+            'pulse-beam': 'pulseBeam 3s ease-in-out infinite',
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'glow-cyan': 'glowCyan 3s ease-in-out infinite'
+          },
+          keyframes: {
+            pulseBeam: {
+              '0%, 100%': { opacity: 0.3, transform: 'scaleX(0.98)' },
+              '50%': { opacity: 1, transform: 'scaleX(1.02)' }
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' }
+            },
+            glowCyan: {
+              '0%, 100%': { filter: 'drop-shadow(0 0 15px rgba(0,240,255,0.3))' },
+              '50%': { filter: 'drop-shadow(0 0 30px rgba(0,240,255,0.7))' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Custom CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Three.js Library CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+
+  <style>
+    /* Custom Petrol / Cyan / Coral Customer Support Glassmorphism Theme */
+    body {
+      background-color: #04131B;
+      color: #F0F7FA;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .light body, html.light body {
+      background-color: #F0F7FA !important;
+      color: #061E29 !important;
+    }
+
+    /* Petrol Glass Panels */
+    .support-glass-panel {
+      background: rgba(10, 43, 56, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      box-shadow: 0 20px 40px -15px rgba(4, 19, 27, 0.8);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .light .support-glass-panel, html.light .support-glass-panel {
+      background: rgba(255, 255, 255, 0.94) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(15, 58, 75, 0.15) !important;
+      box-shadow: 0 10px 30px -10px rgba(6, 30, 41, 0.08) !important;
+      color: #061E29 !important;
+    }
+
+    .support-glass-card {
+      background: linear-gradient(145deg, rgba(10, 43, 56, 0.85) 0%, rgba(6, 30, 41, 0.95) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 240, 255, 0.18);
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .light .support-glass-card, html.light .support-glass-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f0f7fa 100%) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 58, 75, 0.15) !important;
+      box-shadow: 0 10px 30px -10px rgba(6, 30, 41, 0.06) !important;
+    }
+
+    html.light .support-side-nav-link span {
+      color: #334155 !important;
+    }
+
+    html.light .support-side-nav-link:hover span {
+      color: #0284c7 !important;
+    }
+
+    html.light .support-glass-card h3,
+    html.light .support-glass-card h4 {
+      color: #0f172a !important;
+    }
+
+    html.light .support-glass-card p {
+      color: #475569 !important;
+    }
+
+    .support-glass-card:hover {
+      border-color: rgba(0, 240, 255, 0.5);
+      box-shadow: 0 25px 50px -12px rgba(0, 240, 255, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .light .support-glass-card:hover {
+      border-color: rgba(2, 132, 199, 0.4);
+      box-shadow: 0 25px 50px -12px rgba(2, 132, 199, 0.15);
+    }
+
+    /* Accent Coral Highlight Button */
+    .coral-btn {
+      background: linear-gradient(135deg, #FF7E5F 0%, #FF6B4A 50%, #E05338 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 25px -5px rgba(255, 107, 74, 0.4);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .coral-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 15px 35px -5px rgba(255, 107, 74, 0.6);
+    }
+
+    /* Side Nav Active Indicator Pill */
+    .support-nav-active-pill {
+      background: linear-gradient(180deg, #00F0FF 0%, #38BDF8 100%);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+    }
+
+    /* Alternating Infinite Ticker Marquee Animations */
+    @keyframes marqueeLeftToRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    @keyframes marqueeRightToLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee-ltr {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+      animation: marqueeLeftToRight 38s linear infinite;
+      will-change: transform;
+    }
+
+    .animate-marquee-rtl {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+      animation: marqueeRightToLeft 38s linear infinite;
+      will-change: transform;
+    }
+
+    /* Hover & Touch Pause Controls */
+    .marquee-container:hover .animate-marquee-ltr,
+    .marquee-container:hover .animate-marquee-rtl,
+    .animate-marquee-ltr:hover,
+    .animate-marquee-rtl:hover,
+    .animate-marquee-ltr:active,
+    .animate-marquee-rtl:active,
+    .animate-marquee-ltr.touch-paused,
+    .animate-marquee-rtl.touch-paused {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body class="bg-[#F0F7FA] text-slate-900 dark:bg-petrol-950 dark:text-petrol-50 transition-colors duration-500 font-sans selection:bg-coral-500 selection:text-white">
+
+  <!-- 3D Background Volumetric Canvas Container -->
+  <div id="support-3d-bg-canvas" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- 1. GLOBAL MASTER NAVBAR INCLUSION -->
+  {% include 'components/navbar.html' %}
+
+  <!-- MAIN PAGE CONTENT CONTAINER -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24">
+
+  <!-- 2. INDEPENDENT DESKTOP LEFT SERVICE SIDEBAR NAVIGATION -->
+  <aside id="support-service-nav" class="fixed left-3 sm:left-6 top-28 z-40 select-none hidden lg:block transition-all duration-300">
+    <div id="support-nav-container" class="support-glass-panel rounded-3xl p-3 w-16 hover:w-60 group overflow-hidden transition-all duration-300">
+      
+      <!-- Sidebar Header -->
+      <div class="flex items-center gap-3 pb-3 mb-2 border-b border-cyan-400/20 px-1.5 shrink-0">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-petrol-800 to-cyan-500 text-cyan-400 flex items-center justify-center shrink-0 border border-cyan-400/40 shadow-md">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </div>
+        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap flex flex-col">
+          <span class="font-display font-bold text-xs tracking-wider text-slate-900 dark:text-white uppercase">AI SUPPORT AGENT</span>
+          <span class="text-[9px] font-mono text-cyan-500 dark:text-cyan-400 uppercase tracking-widest">7 STAGES • NAVIGATION</span>
+        </div>
+      </div>
+
+        <!-- Vertical Section Navigation Links -->
+        <nav class="space-y-1.5">
+          <a href="#hero" class="support-side-nav-link flex items-center gap-3 p-2 rounded-2xl hover:bg-cyan-400/10 transition-all group/link relative" data-section="hero">
+            <div class="support-nav-active-pill absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full opacity-0 transition-opacity"></div>
+            <div class="w-8 h-8 rounded-xl bg-petrol-800/80 border border-cyan-400/20 text-cyan-400 flex items-center justify-center shrink-0 group-hover/link:border-cyan-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap text-xs font-bold text-slate-200 group-hover/link:text-cyan-400">01. Overview</span>
+          </a>
+
+          <a href="#features" class="support-side-nav-link flex items-center gap-3 p-2 rounded-2xl hover:bg-cyan-400/10 transition-all group/link relative" data-section="features">
+            <div class="support-nav-active-pill absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full opacity-0 transition-opacity"></div>
+            <div class="w-8 h-8 rounded-xl bg-petrol-800/80 border border-cyan-400/20 text-cyan-400 flex items-center justify-center shrink-0 group-hover/link:border-cyan-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap text-xs font-bold text-slate-200 group-hover/link:text-cyan-400">02. Key Features</span>
+          </a>
+
+          <a href="#how-it-works" class="support-side-nav-link flex items-center gap-3 p-2 rounded-2xl hover:bg-cyan-400/10 transition-all group/link relative" data-section="how-it-works">
+            <div class="support-nav-active-pill absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full opacity-0 transition-opacity"></div>
+            <div class="w-8 h-8 rounded-xl bg-petrol-800/80 border border-cyan-400/20 text-cyan-400 flex items-center justify-center shrink-0 group-hover/link:border-cyan-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap text-xs font-bold text-slate-200 group-hover/link:text-cyan-400">03. How It Works</span>
+          </a>
+
+          <a href="#use-cases" class="support-side-nav-link flex items-center gap-3 p-2 rounded-2xl hover:bg-cyan-400/10 transition-all group/link relative" data-section="use-cases">
+            <div class="support-nav-active-pill absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full opacity-0 transition-opacity"></div>
+            <div class="w-8 h-8 rounded-xl bg-petrol-800/80 border border-cyan-400/20 text-cyan-400 flex items-center justify-center shrink-0 group-hover/link:border-cyan-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap text-xs font-bold text-slate-200 group-hover/link:text-cyan-400">04. Use Cases</span>
+          </a>
+
+          <a href="#who-can-use-it" class="support-side-nav-link flex items-center gap-3 p-2 rounded-2xl hover:bg-cyan-400/10 transition-all group/link relative" data-section="who-can-use-it">
+            <div class="support-nav-active-pill absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full opacity-0 transition-opacity"></div>
+            <div class="w-8 h-8 rounded-xl bg-petrol-800/80 border border-cyan-400/20 text-cyan-400 flex items-center justify-center shrink-0 group-hover/link:border-cyan-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap text-xs font-bold text-slate-200 group-hover/link:text-cyan-400">05. Who Can Use It?</span>
+          </a>
+
+          <a href="#why-trait" class="support-side-nav-link flex items-center gap-3 p-2 rounded-2xl hover:bg-cyan-400/10 transition-all group/link relative" data-section="why-trait">
+            <div class="support-nav-active-pill absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full opacity-0 transition-opacity"></div>
+            <div class="w-8 h-8 rounded-xl bg-petrol-800/80 border border-cyan-400/20 text-cyan-400 flex items-center justify-center shrink-0 group-hover/link:border-cyan-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap text-xs font-bold text-slate-200 group-hover/link:text-cyan-400">06. Why TRAIT?</span>
+          </a>
+
+          <a href="#contact-cta" class="support-side-nav-link flex items-center gap-3 p-2 rounded-2xl hover:bg-coral-500/20 transition-all group/link relative" data-section="contact-cta">
+            <div class="support-nav-active-pill absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full opacity-0 transition-opacity"></div>
+            <div class="w-8 h-8 rounded-xl bg-coral-500/20 border border-coral-500/40 text-coral-400 flex items-center justify-center shrink-0 group-hover/link:border-coral-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </div>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap text-xs font-bold text-coral-400 group-hover/link:text-coral-300">07. Contact</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- MOBILE / TABLET COMPACT HORIZONTAL SECONDARY NAV BAR -->
+    <div class="lg:hidden relative z-20 mb-6 overflow-x-auto custom-scrollbar select-none py-1">
+      <div class="support-glass-panel rounded-full p-2 flex items-center gap-2 whitespace-nowrap w-max mx-auto shadow-xl">
+        <a href="#hero" class="px-3 py-1.5 rounded-full text-xs font-bold text-cyan-400 hover:bg-cyan-400/20 transition-colors">Overview</a>
+        <a href="#features" class="px-3 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:bg-cyan-400/20 transition-colors">Features</a>
+        <a href="#how-it-works" class="px-3 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:bg-cyan-400/20 transition-colors">How It Works</a>
+        <a href="#use-cases" class="px-3 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:bg-cyan-400/20 transition-colors">Use Cases</a>
+        <a href="#who-can-use-it" class="px-3 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:bg-cyan-400/20 transition-colors">Who Can Use It</a>
+        <a href="#why-trait" class="px-3 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:bg-cyan-400/20 transition-colors">Why TRAIT</a>
+        <a href="#contact-cta" class="px-4 py-1.5 rounded-full text-xs font-bold coral-btn">Explore ↗</a>
+      </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- 4. HERO SECTION -->
+    <!-- ========================================================================= -->
+    <section id="hero" class="relative min-h-[85vh] pt-6 pb-16 flex items-center justify-center">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6 z-20">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full support-glass-panel border border-cyan-400/40 text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-widest shadow-md">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span>AI • CUSTOMER EXPERIENCE</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-[1.08] text-slate-900 dark:text-white">
+            AI Customer <br />
+            <span class="bg-gradient-to-r from-cyan-400 via-aqua-400 to-coral-400 bg-clip-text text-transparent drop-shadow-sm">
+              Support Agent
+            </span>
+          </h1>
+
+          <p class="text-lg sm:text-xl font-bold text-cyan-500 dark:text-cyan-300 leading-snug">
+            Every customer question deserves a fast, helpful answer.
+          </p>
+
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl font-normal leading-relaxed">
+            The AI Customer Support Agent automates routine customer interactions and supports questions, FAQs, requests, tickets and escalation workflows.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#contact-cta" class="px-8 py-4 rounded-full coral-btn font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2">
+              <span>Explore AI Customer Support Agent</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+
+          <div class="pt-6 border-t border-slate-200/80 dark:border-cyan-400/20 flex flex-wrap items-center gap-2 sm:gap-3 text-[10px] sm:text-xs font-mono font-bold">
+            <span class="px-3 py-1.5 rounded-full bg-petrol-800/80 dark:bg-petrol-900/90 border border-cyan-400/30 text-cyan-400 shadow-sm">CUSTOMER</span>
+            <span class="text-slate-400">→</span>
+            <span class="px-3 py-1.5 rounded-full bg-petrol-800/80 dark:bg-petrol-900/90 border border-cyan-400/30 text-cyan-400 shadow-sm">AI INTELLIGENCE</span>
+            <span class="text-slate-400">→</span>
+            <span class="px-3 py-1.5 rounded-full bg-petrol-800/80 dark:bg-petrol-900/90 border border-cyan-400/30 text-cyan-400 shadow-sm">SUPPORT WORKFLOW</span>
+            <span class="text-slate-400">→</span>
+            <span class="px-3 py-1.5 rounded-full bg-coral-500/20 border border-coral-400/50 text-coral-400 shadow-sm">HUMAN ESCALATION</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative z-10">
+          <div class="relative w-full rounded-3xl overflow-hidden support-glass-card border border-cyan-400/30 shadow-2xl p-3 sm:p-4 group">
+            <img src="{{ url_for('static', filename='images/ai_support/hero_core.jpg') }}" alt="AI Customer Support Core 3D Environment" class="w-full h-auto object-cover rounded-2xl transform group-hover:scale-[1.02] transition-transform duration-700 shadow-2xl" />
+
+            <div class="absolute top-6 left-6 px-3 py-1.5 rounded-xl support-glass-panel border border-cyan-400/40 text-[10px] font-mono font-bold text-cyan-300 flex items-center gap-2 shadow-lg animate-float-slow">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              <span>FAQs • Auto Response Active</span>
+            </div>
+
+            <div class="absolute bottom-6 left-6 px-3 py-1.5 rounded-xl support-glass-panel border border-aqua-400/40 text-[10px] font-mono font-bold text-aqua-300 flex items-center gap-2 shadow-lg">
+              <svg class="w-3.5 h-3.5 text-aqua-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 01-2-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Tickets & Requests Intake</span>
+            </div>
+
+            <div class="absolute bottom-6 right-6 px-3 py-1.5 rounded-xl support-glass-panel border border-coral-400/40 text-[10px] font-mono font-bold text-coral-400 flex items-center gap-2 shadow-lg">
+              <span class="w-2 h-2 rounded-full bg-coral-400 animate-ping"></span>
+              <span>Human Escalation Ready</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 5. KEY FEATURES SECTION (ALTERNATING SCROLLING MARQUEE ROWS) -->
+    <!-- ========================================================================= -->
+    <section id="features" class="py-16 border-t border-slate-200/60 dark:border-cyan-400/20 overflow-hidden">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-12 px-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full support-glass-panel text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-widest">
+          SYSTEM CAPABILITIES
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
+          Key Features & Capabilities
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-normal">
+          15 enterprise capabilities engineered to automate routine customer inquiries while routing complex issues seamlessly. Hover or touch to pause.
+        </p>
+      </div>
+
+      <!-- Marquee Rows Wrapper -->
+      <div class="space-y-6 py-4">
+        
+        <!-- ROW 1: Left to Right Marquee (Cards 01 to 05) -->
+        <div class="marquee-container overflow-hidden relative select-none">
+          <div class="animate-marquee-ltr">
+            
+            <!-- Track Copy 1 -->
+            <div class="flex gap-6 shrink-0">
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">01. ASSISTANCE</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">24/7 Automated Assistance</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Round-the-clock instant automated support handling customer inquiries without downtime or queue delays.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">02. CONTEXT</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Conversation Context Handling</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Maintains deep dialogue history and context across multi-turn user conversations for coherent answers.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">03. KNOWLEDGE</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">FAQ & Knowledge-Base Answering</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Retrieves exact answers directly from verified organizational FAQs and knowledge-base documents.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">04. VERIFIED INFO</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Approved-Business-Information Responses</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Strict adherence to approved brand policies, official guidelines, and business data without hallucination.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H7a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">05. NATIVE NLU</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Natural-Language Conversations</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Understands conversational human language, phrasing variations, idioms, and multi-language inputs.</p>
+              </div>
+            </div>
+
+            <!-- Track Copy 2 -->
+            <div class="flex gap-6 shrink-0">
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">01. ASSISTANCE</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">24/7 Automated Assistance</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Round-the-clock instant automated support handling customer inquiries without downtime or queue delays.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">02. CONTEXT</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Conversation Context Handling</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Maintains deep dialogue history and context across multi-turn user conversations for coherent answers.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">03. KNOWLEDGE</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">FAQ & Knowledge-Base Answering</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Retrieves exact answers directly from verified organizational FAQs and knowledge-base documents.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">04. VERIFIED INFO</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Approved-Business-Information Responses</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Strict adherence to approved brand policies, official guidelines, and business data without hallucination.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H7a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">05. NATIVE NLU</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Natural-Language Conversations</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Understands conversational human language, phrasing variations, idioms, and multi-language inputs.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ROW 2: Right to Left Marquee (Cards 06 to 10) -->
+        <div class="marquee-container overflow-hidden relative select-none">
+          <div class="animate-marquee-rtl">
+            
+            <!-- Track Copy 1 -->
+            <div class="flex gap-6 shrink-0">
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">06. CHANNELS</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Multi-Channel Architecture</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Integrates across web portals, mobile applications, chat widgets, and messaging endpoints.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">07. INTAKE</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Support Request Intake</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Structured capture of incoming customer issues, contact details, and initial diagnostic data.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">08. FEEDBACK</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Customer Feedback Collection</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Automated post-interaction surveys and satisfaction tracking to monitor customer sentiment.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2H5z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">09. TICKETING</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Ticket Creation & Categorization</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Automatically logs support tickets and assigns correct category tags based on issue intent.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">10. IDENTIFICATION</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Common-Issue Identification</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Detects recurring customer friction points and trending problem topics across high volume streams.</p>
+              </div>
+            </div>
+
+            <!-- Track Copy 2 -->
+            <div class="flex gap-6 shrink-0">
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">06. CHANNELS</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Multi-Channel Architecture</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Integrates across web portals, mobile applications, chat widgets, and messaging endpoints.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">07. INTAKE</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Support Request Intake</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Structured capture of incoming customer issues, contact details, and initial diagnostic data.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">08. FEEDBACK</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Customer Feedback Collection</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Automated post-interaction surveys and satisfaction tracking to monitor customer sentiment.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2H5z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">09. TICKETING</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Ticket Creation & Categorization</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Automatically logs support tickets and assigns correct category tags based on issue intent.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">10. IDENTIFICATION</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Common-Issue Identification</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Detects recurring customer friction points and trending problem topics across high volume streams.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ROW 3: Left to Right Marquee (Cards 11 to 15) -->
+        <div class="marquee-container overflow-hidden relative select-none">
+          <div class="animate-marquee-ltr">
+            
+            <!-- Track Copy 1 -->
+            <div class="flex gap-6 shrink-0">
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">11. ROUTING</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Issue Classification & Routing</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Routes complex requests to the specialized department or regional team for swift resolution.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">12. ANALYTICS</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Support Analytics & Reporting</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Real-time operational dashboards for resolution speed, conversation counts, and service KPIs.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group border-coral-500/40">
+                <div class="w-10 h-10 rounded-2xl bg-coral-500/10 border border-coral-500/40 text-coral-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-coral-400 uppercase mb-1">13. ESCALATION</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Human Escalation</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Smooth handoff to human support representatives with complete context transcript when human touch is required.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">14. IMPROVEMENT</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Knowledge-Base Improvement Workflow</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Flags unmapped queries and recommends continuous updates to keep organizational FAQs up to date.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 11h14l1 12H4L5 11z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">15. ENQUIRIES</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Order & Service Enquiries</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Instant status updates for order tracking, service bookings, account changes, and policy information.</p>
+              </div>
+            </div>
+
+            <!-- Track Copy 2 -->
+            <div class="flex gap-6 shrink-0">
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">11. ROUTING</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Issue Classification & Routing</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Routes complex requests to the specialized department or regional team for swift resolution.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">12. ANALYTICS</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Support Analytics & Reporting</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Real-time operational dashboards for resolution speed, conversation counts, and service KPIs.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group border-coral-500/40">
+                <div class="w-10 h-10 rounded-2xl bg-coral-500/10 border border-coral-500/40 text-coral-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-coral-400 uppercase mb-1">13. ESCALATION</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Human Escalation</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Smooth handoff to human support representatives with complete context transcript when human touch is required.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">14. IMPROVEMENT</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Knowledge-Base Improvement Workflow</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Flags unmapped queries and recommends continuous updates to keep organizational FAQs up to date.</p>
+              </div>
+
+              <div class="support-glass-card p-6 rounded-3xl w-[310px] sm:w-[360px] shrink-0 relative overflow-hidden group">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 11h14l1 12H4L5 11z"/></svg>
+                </div>
+                <div class="text-xs font-mono font-bold text-cyan-400 uppercase mb-1">15. ENQUIRIES</div>
+                <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">Order & Service Enquiries</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Instant status updates for order tracking, service bookings, account changes, and policy information.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 6. HOW IT WORKS WORKFLOW SECTION -->
+    <!-- ========================================================================= -->
+    <section id="how-it-works" class="py-16 border-t border-slate-200/60 dark:border-cyan-400/20">
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full support-glass-panel text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-widest">
+          WORKFLOW PIPELINE
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
+          How It Works
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-normal">
+          An end-to-end intelligent customer resolution pipeline with automated knowledge answering and human escalation.
+        </p>
+      </div>
+
+      <div class="relative">
+        <div class="hidden lg:block absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-aqua-400 to-coral-500 -translate-y-1/2 opacity-30 z-0"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 relative z-10">
+          <div class="support-glass-card p-6 rounded-3xl text-center space-y-3 group hover:border-cyan-400">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mx-auto text-lg font-bold font-mono group-hover:scale-110 transition-transform">
+              01
+            </div>
+            <h4 class="text-base font-bold font-display text-slate-900 dark:text-white">Customer Question</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Customer submits inquiry via chat widget, web portal, or app messaging.</p>
+          </div>
+
+          <div class="support-glass-card p-6 rounded-3xl text-center space-y-3 group hover:border-cyan-400">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mx-auto text-lg font-bold font-mono group-hover:scale-110 transition-transform">
+              02
+            </div>
+            <h4 class="text-base font-bold font-display text-slate-900 dark:text-white">AI Understands Request</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Natural language engine parses user intent, context, and issue urgency.</p>
+          </div>
+
+          <div class="support-glass-card p-6 rounded-3xl text-center space-y-3 group hover:border-cyan-400">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mx-auto text-lg font-bold font-mono group-hover:scale-110 transition-transform">
+              03
+            </div>
+            <h4 class="text-base font-bold font-display text-slate-900 dark:text-white">Knowledge / FAQ Response</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Delivers instant verified answers from official business knowledge documents.</p>
+          </div>
+
+          <div class="support-glass-card p-6 rounded-3xl text-center space-y-3 group hover:border-cyan-400">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mx-auto text-lg font-bold font-mono group-hover:scale-110 transition-transform">
+              04
+            </div>
+            <h4 class="text-base font-bold font-display text-slate-900 dark:text-white">Ticket / Request Handling</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Automatically logs, categorizes, and tracks service requests and status enquiries.</p>
+          </div>
+
+          <div class="support-glass-card p-6 rounded-3xl text-center space-y-3 group border-coral-500/30 hover:border-coral-400">
+            <div class="w-12 h-12 rounded-2xl bg-coral-500/10 border border-coral-400/40 text-coral-400 flex items-center justify-center mx-auto text-lg font-bold font-mono group-hover:scale-110 transition-transform">
+              05
+            </div>
+            <h4 class="text-base font-bold font-display text-slate-900 dark:text-white">Human Escalation</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Routes complex edge cases smoothly to human team members when required.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- INTERACTIVE CUSTOMER SUPPORT & TICKET ROUTING SIMULATOR -->
+  <section id="support-simulator" class="py-20 bg-slate-50 dark:bg-slate-900/60 border-y border-blue-500/10 dark:border-blue-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-[10px] font-mono font-bold text-blue-600 dark:text-cyan-400 uppercase tracking-widest">
+          INTERACTIVE SIMULATOR • MULTI-CHANNEL SUPPORT
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-display font-black text-slate-900 dark:text-white">
+          Experience Live Support Triage &amp; Human Escalation
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+          Select an enterprise customer enquiry to observe how the AI Support Agent understands context, responds using approved knowledge, and escalates to human agents when needed.
+        </p>
+      </div>
+
+      <!-- Channel Buttons -->
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="selectSupportScenario('ecommerce')" id="sup-btn-ecommerce" class="sup-scenario-btn px-5 py-2.5 rounded-xl font-mono text-xs font-bold bg-blue-600 text-white shadow-lg shadow-blue-500/20 transition-all">
+          E-Commerce: Order Tracking
+        </button>
+        <button onclick="selectSupportScenario('fintech')" id="sup-btn-fintech" class="sup-scenario-btn px-5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all">
+          Fintech: Card Lock &amp; Dispute
+        </button>
+        <button onclick="selectSupportScenario('saas')" id="sup-btn-saas" class="sup-scenario-btn px-5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all">
+          SaaS: API Key Invalidation
+        </button>
+        <button onclick="selectSupportScenario('hospitality')" id="sup-btn-hospitality" class="sup-scenario-btn px-5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all">
+          Travel: Flight Delay Rebooking
+        </button>
+      </div>
+
+      <!-- Dynamic Simulator Card -->
+      <div id="support-sim-display" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-800/90 border border-blue-500/30 shadow-2xl transition-all duration-300">
+        <!-- Rendered via JS -->
+      </div>
+
+    </div>
+  </section>
+
+
+
+    <!-- ========================================================================= -->
+    <!-- 7. WHO CAN USE IT? SECTION (EXACT REFERENCE IMAGE LAYOUT MATCH) -->
+    <!-- ========================================================================= -->
+    <section id="who-can-use-it" class="py-16 border-t border-slate-200/60 dark:border-cyan-400/20">
+      
+      <!-- Section Header with Left Pill Indicator Bar -->
+      <div class="max-w-3xl space-y-3 mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-widest">
+          <span class="w-1.5 h-4 bg-cyan-400 rounded-full"></span>
+          <span>INDUSTRIES</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
+          Who Can Use It?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-normal">
+          Designed for organizations handling high volumes of routine customer enquiries.
+        </p>
+      </div>
+
+      <!-- Card Grid: Row 1 (4 Columns) + Row 2 (3 Columns) -->
+      <div class="space-y-6">
+        
+        <!-- Row 1: 4 Columns -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          
+          <!-- Card 1: E-commerce -->
+          <div class="support-glass-card p-3 sm:p-4 rounded-3xl group transition-all hover:-translate-y-1.5 hover:shadow-2xl">
+            <div class="h-40 sm:h-44 w-full rounded-2xl overflow-hidden relative mb-3">
+              <img src="{{ url_for('static', filename='images/ai_support/ecommerce.jpg') }}" alt="E-commerce stores and online retailers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <h3 class="text-sm sm:text-base font-bold font-display text-slate-900 dark:text-white leading-snug px-1">
+              E-commerce stores and online retailers
+            </h3>
+          </div>
+
+          <!-- Card 2: Healthcare -->
+          <div class="support-glass-card p-3 sm:p-4 rounded-3xl group transition-all hover:-translate-y-1.5 hover:shadow-2xl">
+            <div class="h-40 sm:h-44 w-full rounded-2xl overflow-hidden relative mb-3">
+              <img src="{{ url_for('static', filename='images/ai_support/healthcare.jpg') }}" alt="Hospitals, clinics and healthcare service providers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <h3 class="text-sm sm:text-base font-bold font-display text-slate-900 dark:text-white leading-snug px-1">
+              Hospitals, clinics and healthcare service providers
+            </h3>
+          </div>
+
+          <!-- Card 3: Travel -->
+          <div class="support-glass-card p-3 sm:p-4 rounded-3xl group transition-all hover:-translate-y-1.5 hover:shadow-2xl">
+            <div class="h-40 sm:h-44 w-full rounded-2xl overflow-hidden relative mb-3">
+              <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="Travel, aviation and hospitality businesses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <h3 class="text-sm sm:text-base font-bold font-display text-slate-900 dark:text-white leading-snug px-1">
+              Travel, aviation and hospitality businesses
+            </h3>
+          </div>
+
+          <!-- Card 4: Fintech -->
+          <div class="support-glass-card p-3 sm:p-4 rounded-3xl group transition-all hover:-translate-y-1.5 hover:shadow-2xl">
+            <div class="h-40 sm:h-44 w-full rounded-2xl overflow-hidden relative mb-3">
+              <img src="{{ url_for('static', filename='images/ai_support/fintech.jpg') }}" alt="Banks, fintech and financial-service teams" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <h3 class="text-sm sm:text-base font-bold font-display text-slate-900 dark:text-white leading-snug px-1">
+              Banks, fintech and financial-service teams
+            </h3>
+          </div>
+
+        </div>
+
+        <!-- Row 2: 3 Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          
+          <!-- Card 5: EdTech -->
+          <div class="support-glass-card p-3 sm:p-4 rounded-3xl group transition-all hover:-translate-y-1.5 hover:shadow-2xl">
+            <div class="h-40 sm:h-44 w-full rounded-2xl overflow-hidden relative mb-3">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Education institutions and edtech businesses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <h3 class="text-sm sm:text-base font-bold font-display text-slate-900 dark:text-white leading-snug px-1">
+              Education institutions and edtech businesses
+            </h3>
+          </div>
+
+          <!-- Card 6: SaaS -->
+          <div class="support-glass-card p-3 sm:p-4 rounded-3xl group transition-all hover:-translate-y-1.5 hover:shadow-2xl">
+            <div class="h-40 sm:h-44 w-full rounded-2xl overflow-hidden relative mb-3">
+              <img src="{{ url_for('static', filename='images/ai_support/saas.jpg') }}" alt="SaaS, technology and subscription businesses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <h3 class="text-sm sm:text-base font-bold font-display text-slate-900 dark:text-white leading-snug px-1">
+              SaaS, technology and subscription businesses
+            </h3>
+          </div>
+
+          <!-- Card 7: High Volume -->
+          <div class="support-glass-card p-3 sm:p-4 rounded-3xl group transition-all hover:-translate-y-1.5 hover:shadow-2xl">
+            <div class="h-40 sm:h-44 w-full rounded-2xl overflow-hidden relative mb-3">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Any organization handling high volumes of routine customer enquiries" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <h3 class="text-sm sm:text-base font-bold font-display text-slate-900 dark:text-white leading-snug px-1">
+              Any organization handling high volumes of routine customer enquiries
+            </h3>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 8. WHY CHOOSE TRAIT SECTION (EXACT REFERENCE IMAGE LAYOUT MATCH) -->
+    <!-- ========================================================================= -->
+    <section id="why-trait" class="py-16 border-t border-slate-200/60 dark:border-cyan-400/20">
+      <div class="support-glass-panel rounded-3xl p-6 sm:p-10 border border-cyan-400/30 relative overflow-hidden">
+        
+        <!-- Top Row: Left Text Content + Right 3D Visual Composition -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
+          
+          <!-- Left Text Content -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-widest">
+              <span class="w-1.5 h-4 bg-cyan-400 rounded-full"></span>
+              <span>ADVANTAGE</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-slate-900 dark:text-white">
+              Why Choose TRAIT?
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal max-w-2xl">
+              TRAIT combines conversational AI with business-specific knowledge and workflows, aiming to create a support assistant that understands requests, guides customers and involves people when required.
+            </p>
+          </div>
+
+          <!-- Right 3D Visual Asset Composition -->
+          <div class="lg:col-span-5 relative flex justify-center">
+            <div class="relative w-full max-w-sm rounded-2xl overflow-hidden support-glass-card border border-cyan-400/30 p-2 shadow-2xl">
+              <img src="{{ url_for('static', filename='images/ai_support/hero_core.jpg') }}" alt="TRAIT AI 3D Interface Hub" class="w-full h-48 object-cover rounded-xl shadow-lg" />
+              
+              <div class="absolute -top-3 -right-3 w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-400 to-aqua-400 p-0.5 shadow-xl animate-float-slow">
+                <div class="w-full h-full bg-petrol-900 rounded-full flex items-center justify-center text-cyan-400">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Row: 4 Advantage Pill Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-slate-200/60 dark:border-cyan-400/20">
+          
+          <!-- Advantage Card 1 -->
+          <div class="support-glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:border-cyan-400">
+            <div class="w-11 h-11 rounded-2xl bg-cyan-400/15 border border-cyan-400/40 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div class="text-xs sm:text-sm font-bold font-display text-slate-900 dark:text-white leading-tight">
+              Business-Specific Knowledge
+            </div>
+          </div>
+
+          <!-- Advantage Card 2 -->
+          <div class="support-glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:border-cyan-400">
+            <div class="w-11 h-11 rounded-2xl bg-cyan-400/15 border border-cyan-400/40 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            </div>
+            <div class="text-xs sm:text-sm font-bold font-display text-slate-900 dark:text-white leading-tight">
+              Intelligent Workflows
+            </div>
+          </div>
+
+          <!-- Advantage Card 3 -->
+          <div class="support-glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:border-cyan-400">
+            <div class="w-11 h-11 rounded-2xl bg-cyan-400/15 border border-cyan-400/40 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <div class="text-xs sm:text-sm font-bold font-display text-slate-900 dark:text-white leading-tight">
+              Guides Customers Effectively
+            </div>
+          </div>
+
+          <!-- Advantage Card 4 -->
+          <div class="support-glass-card p-4 rounded-2xl flex items-center gap-3.5 group border-coral-500/30 hover:border-coral-400">
+            <div class="w-11 h-11 rounded-2xl bg-coral-500/15 border border-coral-400/40 text-coral-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <div class="text-xs sm:text-sm font-bold font-display text-slate-900 dark:text-white leading-tight">
+              Human Involvement When Required
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 9. FINAL CLOSING CTA SECTION -->
+    <!-- ========================================================================= -->
+    <section id="contact-cta" class="py-20 border-t border-slate-200/60 dark:border-cyan-400/20 text-center">
+      <div class="max-w-4xl mx-auto space-y-8">
+        
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full support-glass-panel border border-cyan-400/40 text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-widest shadow-md">
+          ENTERPRISE READY
+        </div>
+
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
+          Explore AI Customer Support Agent
+        </h2>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Connect with the TRAIT Innovation engineering team to integrate conversational customer intelligence into your operational workflow.
+        </p>
+
+        <div class="pt-4 flex justify-center">
+          <button onclick="openSupportModal()" class="px-10 py-5 rounded-full coral-btn font-extrabold text-sm uppercase tracking-wider flex items-center gap-3 shadow-2xl cursor-pointer">
+            <span>Explore AI Customer Support Agent</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+
+        <!-- Release disclaimer -->
+        <div class="mt-8 p-4 rounded-2xl border border-cyan-400/20 bg-cyan-400/5 text-center text-xs text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
+          <span class="font-mono font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Note:</span> Pricing, integrations, certifications, performance claims and production availability will be confirmed by TRAIT Innovation upon formal release.
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  {% include 'components/footer.html' %}
+
+  <!-- INQUIRY FORM MODAL -->
+  <div id="support-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-petrol-950/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+    <div class="support-glass-panel rounded-3xl p-6 sm:p-8 max-w-lg w-full relative border border-cyan-400/40 shadow-2xl space-y-6">
+      <button onclick="closeSupportModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg p-2 rounded-full hover:bg-petrol-800 transition-colors">✕</button>
+
+      <div class="space-y-2">
+        <div class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest">TRAIT INNOVATION INQUIRY</div>
+        <h3 class="text-2xl font-extrabold font-display text-white">Explore AI Support Agent</h3>
+      </div>
+
+      <form id="support-inquiry-form" onsubmit="handleSupportSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono font-bold text-slate-300 mb-1">YOUR NAME</label>
+          <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-2xl bg-petrol-900/90 border border-cyan-400/30 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono font-bold text-slate-300 mb-1">EMAIL ADDRESS</label>
+          <input type="email" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-2xl bg-petrol-900/90 border border-cyan-400/30 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono font-bold text-slate-300 mb-1">ORGANIZATION / INDUSTRY</label>
+          <input type="text" placeholder="E-commerce / Healthcare / SaaS" class="w-full px-4 py-3 rounded-2xl bg-petrol-900/90 border border-cyan-400/30 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors" />
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-2xl coral-btn font-extrabold text-sm uppercase tracking-wider">
+          SUBMIT INQUIRY ↗
+        </button>
+      </form>
+
+      <div id="support-modal-success" class="hidden text-center p-6 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-cyan-400/20 text-cyan-400 flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+        <h4 class="text-lg font-bold font-display text-white">Inquiry Received</h4>
+        <p class="text-xs text-slate-300">Thank you for exploring the TRAIT AI Customer Support Agent. Our engineering team will follow up with your organization shortly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT INCLUDES -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/service_nav.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ai_support.js') }}"></script>
+
+  <script>
+    function openSupportModal() {
+      const modal = document.getElementById('support-modal');
+      if (modal) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.classList.add('opacity-100', 'pointer-events-auto');
+      }
+    }
+
+    function closeSupportModal() {
+      const modal = document.getElementById('support-modal');
+      if (modal) {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.classList.remove('opacity-100', 'pointer-events-auto');
+      }
+    }
+
+    function handleSupportSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('support-inquiry-form');
+      const inputs = form.querySelectorAll('input');
+      const name = inputs[0] ? inputs[0].value.trim() : 'Valued Client';
+      const email = inputs[1] ? inputs[1].value.trim() : '';
+      const org = inputs[2] ? inputs[2].value.trim() : 'Not Specified';
+
+      const waText = 
+`*TRAIT AI Customer Support Agent — Inquiry*
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 *Name:* ${name}
+📧 *Email:* ${email}
+🏢 *Organization/Industry:* ${org}
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+_Sent via www.traitinnovation.com/ai-customer-support_`;
+
+      const waUrl = `https://api.whatsapp.com/send?phone=917975926279&text=${encodeURIComponent(waText)}`;
+      
+      document.getElementById('support-inquiry-form').classList.add('hidden');
+      const successEl = document.getElementById('support-modal-success');
+      successEl.classList.remove('hidden');
+      successEl.innerHTML = `
+        <div class="w-12 h-12 rounded-full bg-emerald-400/20 text-emerald-400 flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+        <h4 class="text-lg font-bold font-display text-white">Opening WhatsApp Chat</h4>
+        <p class="text-xs text-slate-300">Connecting your inquiry directly to our official WhatsApp team.</p>
+        <a href="${waUrl}" target="_blank" class="inline-block mt-2 px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
+          Click Here to Open WhatsApp ↗
+        </a>
+      `;
+
+      try {
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, service: 'AI Customer Support Agent', message: `Organization: ${org}` })
+        }).catch(() => {});
+      } catch (err) {}
+
+      const win = window.open(waUrl, '_blank');
+      if (!win || win.closed || typeof win.closed === 'undefined') {
+        window.location.href = waUrl;
+      }
+    }
+  </script>
+
+<script>
+  const supportScenariosData = {
+    ecommerce: {
+      customer: "Hi, my order #TR-88941 was supposed to arrive yesterday, but the tracking hasn't updated.",
+      intent: "ORDER_STATUS_ENQUIRY (Confidence: 99.1%)",
+      aiReply: "Hello! I tracked order #TR-88941 with BlueDart logistics. Your package is currently out for delivery from the Indiranagar distribution hub and will arrive before 6:00 PM today.",
+      escalation: "TIER 1 RESOLVED • Automated Courier API Query",
+      escalationClass: "text-emerald-500",
+      crmAction: "Ticket logged as #TKT-4401 (Auto-closed with customer SMS notification)"
+    },
+    fintech: {
+      customer: "I just noticed a $450 transaction on my card that I didn't authorize! Please block it immediately!",
+      intent: "FRAUD_ALERT_CARD_FREEZE (Priority: HIGH)",
+      aiReply: "Your card ending in 4102 has been instantly frozen for your security. A dispute case #DSP-9021 has been registered, and I am connecting you with our 24/7 Fraud Prevention Specialist right now.",
+      escalation: "TIER 2 HUMAN ESCALATION • Direct Live Chat Handover",
+      escalationClass: "text-rose-500 font-bold",
+      crmAction: "Customer context & verified auth token routed to Senior Fraud Desk"
+    },
+    saas: {
+      customer: "Our production webhooks stopped firing after rotating API keys on staging.",
+      intent: "DEVELOPER_SUPPORT_WEBHOOK_CONFIG",
+      aiReply: "When rotating secret keys, existing webhook endpoints retain signing secrets until specifically regenerated. Please verify that your staging environment variable `TRAIT_WEBHOOK_SECRET` matches your updated dashboard token.",
+      escalation: "TIER 1 RESOLVED • Approved Knowledge Base Matching",
+      escalationClass: "text-cyan-500",
+      crmAction: "Knowledge Base Article KB-108 served; documentation satisfaction confirmed"
+    },
+    hospitality: {
+      customer: "My flight UA-1049 is delayed by 3 hours. Will the airport hotel keep my room reservation?",
+      intent: "LATE_CHECKIN_NOTIFICATION",
+      aiReply: "Yes, I have updated your reservation #HTL-7719 at Terminal 2 Airport Suites to late-arrival status. Your room is guaranteed through 11:00 AM tomorrow, and the free terminal shuttle runs every 15 minutes.",
+      escalation: "TIER 1 RESOLVED • Property Management System Synced",
+      escalationClass: "text-emerald-500",
+      crmAction: "Front Desk PMS updated; confirmation email dispatched to traveler"
+    }
+  };
+
+  function selectSupportScenario(key) {
+    const data = supportScenariosData[key];
+    if (!data) return;
+
+    document.querySelectorAll('.sup-scenario-btn').forEach(btn => {
+      btn.classList.remove('bg-blue-600', 'text-white', 'shadow-lg');
+      btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+    });
+
+    const active = document.getElementById('sup-btn-' + key);
+    if (active) {
+      active.classList.add('bg-blue-600', 'text-white', 'shadow-lg');
+      active.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+    }
+
+    const box = document.getElementById('support-sim-display');
+    if (!box) return;
+
+    box.innerHTML = `
+      <div class="space-y-6 animate-fadeIn">
+        <div class="flex flex-wrap items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 gap-2">
+          <div>
+            <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider">INTENT CLASSIFICATION</span>
+            <div class="text-xs font-mono font-bold text-blue-600 dark:text-cyan-400">${data.intent}</div>
+          </div>
+          <span class="text-xs font-mono font-bold ${data.escalationClass}">${data.escalation}</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1 text-xs">
+          <span class="text-[10px] font-mono text-slate-500 uppercase block">CUSTOMER MESSAGE</span>
+          <p class="font-medium text-slate-800 dark:text-slate-100">"${data.customer}"</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/30 space-y-1 text-xs">
+          <span class="text-[10px] font-mono text-blue-600 dark:text-cyan-400 font-bold uppercase block">AI SUPPORT AGENT RESPONSE</span>
+          <p class="text-slate-800 dark:text-slate-100">${data.aiReply}</p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-400 flex items-center justify-between">
+          <span><strong>CRM Automation:</strong> ${data.crmAction}</span>
+          <span class="text-[10px] uppercase text-emerald-500 font-bold">WORKFLOW ACTIVE</span>
+        </div>
+      </div>
+    `;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    selectSupportScenario('ecommerce');
+  });
+</script>
+
+</body>
+</html>

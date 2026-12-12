@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Theme initialization -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('trait_theme') || 'dark';
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+      }
+    })();
+  </script>
+  <style>
+    html.dark, html.dark body { background-color: #040814 !important; color: #ffffff !important; }
+    html.light, html.light body { background-color: #F8FAFC !important; color: #0A0F1D !important; }
+  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAIT HospitalAI — Hospital Services & Patient Support AI | Trait Innovation</title>
+  <meta name="description" content="AI-powered hospital assistance and service-management solution helping patients and staff access information, manage appointments, and navigate hospital workflows." />
+  {% include 'components/favicon.html' %}
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            hospital: {
+              emerald: '#10B981',
+              teal: '#0D9488',
+              cyan: '#06B6D4',
+              sky: '#0284C7',
+              navyDark: '#030C1A',
+              navyCard: '#08172E',
+              charcoal: '#0F172A',
+              cream: '#F8FAFC',
+              muted: '#64748B',
+              borderLight: '#E2E8F0',
+              borderDark: '#1E293B'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Syne', 'Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+    .font-display { font-family: 'Syne', sans-serif; }
+    
+    .gradient-hospital-text {
+      background: linear-gradient(135deg, #10B981 0%, #0D9488 50%, #06B6D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-hospital-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.08);
+    }
+    .dark .glass-hospital-card {
+      background: rgba(8, 23, 46, 0.88);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-hospital-cream text-hospital-charcoal dark:bg-hospital-navyDark dark:text-white transition-colors duration-300">
+
+  <!-- NAVBAR -->
+  {% include 'components/navbar.html' %}
+
+  <!-- 2. INDEPENDENT FLOATING SECONDARY HOSPITAL SERVICE NAVBAR (STICKY RIGHT CONTROL PANEL) -->
+  <aside id="hospital-service-nav" class="fixed right-3 sm:right-6 top-28 z-40 select-none transition-all duration-400 ease-out hidden lg:block">
+    <div id="hospital-nav-container" class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-hospital-charcoal/95 dark:bg-hospital-navyDark/95 text-white border border-hospital-emerald/40 shadow-2xl backdrop-blur-2xl transition-all duration-400 ease-out w-14 sm:w-16">
+      
+      <!-- HEADER CONTROL -->
+      <div class="flex items-center justify-between p-3 sm:p-3.5 border-b border-white/10">
+        <a href="#overview" class="flex items-center gap-3 group shrink-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-hospital-emerald to-hospital-cyan p-0.5 shadow-md shrink-0 flex items-center justify-center">
+            <div class="w-full h-full bg-hospital-charcoal rounded-[9px] flex items-center justify-center">
+              <svg class="w-4 h-4 text-hospital-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+              </svg>
+            </div>
+          </div>
+          
+          <div class="sidebar-text-content hidden flex-col whitespace-nowrap overflow-hidden">
+            <span class="font-display font-bold text-xs tracking-wider text-white uppercase">TRAIT <span class="text-hospital-emerald font-sans">HOSPITALAI</span></span>
+            <span class="text-[9px] font-mono text-hospital-emerald/80 tracking-widest uppercase">HEALTHCARE INTELLIGENCE</span>
+          </div>
+        </a>
+
+        <button id="hospital-nav-trigger" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-hospital-emerald text-hospital-emerald hover:text-slate-950 flex items-center justify-center transition-all cursor-pointer shrink-0" title="Toggle Side Menu">
+          <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- SECTION LINKS -->
+      <nav class="p-2 space-y-1 max-h-[calc(100vh-220px)] overflow-y-auto custom-scrollbar">
+        <!-- 01: OVERVIEW -->
+        <a href="#overview" class="group/link flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-all duration-200 relative">
+          <div class="nav-active-pill absolute right-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-hospital-emerald rounded-l-full opacity-0 transition-opacity"></div>
+          <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-hospital-emerald flex items-center justify-center shrink-0 group-hover/link:bg-hospital-emerald group-hover/link:text-slate-950 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <div class="sidebar-text-content hidden flex-col whitespace-nowrap">
+            <div class="text-xs font-bold text-slate-100 flex items-center gap-2">
+              <span class="text-[10px] font-mono text-hospital-emerald">01.</span> Overview
+            </div>
+            <div class="text-[9px] text-slate-400">HospitalAI Platform</div>
+          </div>
+        </a>
+
+        <!-- 02: CAPABILITIES -->
+        <a href="#capabilities" class="group/link flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-all duration-200 relative">
+          <div class="nav-active-pill absolute right-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-hospital-emerald rounded-l-full opacity-0 transition-opacity"></div>
+          <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-hospital-emerald flex items-center justify-center shrink-0 group-hover/link:bg-hospital-emerald group-hover/link:text-slate-950 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          </div>
+          <div class="sidebar-text-content hidden flex-col whitespace-nowrap">
+            <div class="text-xs font-bold text-slate-100 flex items-center gap-2">
+              <span class="text-[10px] font-mono text-hospital-emerald">02.</span> 30 Capabilities
+            </div>
+            <div class="text-[9px] text-slate-400">Features Across 6 Domains</div>
+          </div>
+        </a>
+
+        <!-- 03: USE CASES -->
+        <a href="#use-cases" class="group/link flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-all duration-200 relative">
+          <div class="nav-active-pill absolute right-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-hospital-emerald rounded-l-full opacity-0 transition-opacity"></div>
+          <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-hospital-emerald flex items-center justify-center shrink-0 group-hover/link:bg-hospital-emerald group-hover/link:text-slate-950 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          </div>
+          <div class="sidebar-text-content hidden flex-col whitespace-nowrap">
+            <div class="text-xs font-bold text-slate-100 flex items-center gap-2">
+              <span class="text-[10px] font-mono text-hospital-emerald">03.</span> Use Cases
+            </div>
+            <div class="text-[9px] text-slate-400">Cardiology, Radiology, Info</div>
+          </div>
+        </a>
+
+        <!-- 04: HUMAN ESCALATION -->
+        <a href="#human-escalation" class="group/link flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-all duration-200 relative">
+          <div class="nav-active-pill absolute right-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-hospital-emerald rounded-l-full opacity-0 transition-opacity"></div>
+          <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-hospital-emerald flex items-center justify-center shrink-0 group-hover/link:bg-hospital-emerald group-hover/link:text-slate-950 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </div>
+          <div class="sidebar-text-content hidden flex-col whitespace-nowrap">
+            <div class="text-xs font-bold text-slate-100 flex items-center gap-2">
+              <span class="text-[10px] font-mono text-hospital-emerald">04.</span> Human Escalation
+            </div>
+            <div class="text-[9px] text-slate-400">5-Step Clinical Handover</div>
+          </div>
+        </a>
+
+        <!-- 05: DISCLAIMER -->
+        <a href="#disclaimer" class="group/link flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-all duration-200 relative">
+          <div class="nav-active-pill absolute right-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-hospital-emerald rounded-l-full opacity-0 transition-opacity"></div>
+          <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-hospital-emerald flex items-center justify-center shrink-0 group-hover/link:bg-hospital-emerald group-hover/link:text-slate-950 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <div class="sidebar-text-content hidden flex-col whitespace-nowrap">
+            <div class="text-xs font-bold text-slate-100 flex items-center gap-2">
+              <span class="text-[10px] font-mono text-hospital-emerald">05.</span> Healthcare Notice
+            </div>
+            <div class="text-[9px] text-slate-400">Ethical & Safety Scope</div>
+          </div>
+        </a>
+
+        <!-- 06: CONTACT CTA -->
+        <a href="#contact-cta" class="group/link flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-all duration-200 relative">
+          <div class="nav-active-pill absolute right-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-hospital-emerald rounded-l-full opacity-0 transition-opacity"></div>
+          <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-hospital-emerald flex items-center justify-center shrink-0 group-hover/link:bg-hospital-emerald group-hover/link:text-slate-950 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="sidebar-text-content hidden flex-col whitespace-nowrap">
+            <div class="text-xs font-bold text-slate-100 flex items-center gap-2">
+              <span class="text-[10px] font-mono text-hospital-emerald">06.</span> Connect
+            </div>
+            <div class="text-[9px] text-slate-400">Consultation & Demos</div>
+          </div>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- HERO SECTION -->
+  <section id="overview" class="relative pt-12 sm:pt-28 pb-16 sm:pb-24 min-h-0 lg:min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <!-- Ambient Background Glows -->
+    <div class="absolute inset-0 pointer-events-none opacity-40">
+      <div class="absolute -top-32 -left-32 w-96 h-96 bg-hospital-emerald/20 rounded-full blur-[140px]"></div>
+      <div class="absolute top-1/2 -right-32 w-96 h-96 bg-hospital-cyan/15 rounded-full blur-[140px]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      <!-- Hero Left Copy -->
+      <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-hospital-emerald/10 border border-hospital-emerald/30 text-[9px] sm:text-xs font-mono text-hospital-emerald font-bold uppercase tracking-widest">
+          <span class="w-2 h-2 rounded-full bg-hospital-emerald animate-pulse"></span>
+          AI • HEALTHCARE TECHNOLOGY • PATIENT ASSISTANCE
+        </div>
+
+        <h1 class="text-3xl sm:text-6xl font-black font-display tracking-tight leading-[1.1] text-hospital-charcoal dark:text-white">
+          11. TRAIT <span class="gradient-hospital-text">HospitalAI</span>
+        </h1>
+
+        <p class="text-xl font-semibold text-hospital-teal dark:text-hospital-cyan">
+          Making hospital services simpler through intelligent assistance.
+        </p>
+
+        <p class="text-base text-hospital-muted dark:text-slate-300 max-w-2xl font-normal leading-relaxed">
+          TRAIT HospitalAI is an AI-powered hospital assistance and service-management solution designed to help patients and hospital staff access information, manage appointments and navigate common hospital-service workflows through an intelligent digital assistant.
+        </p>
+
+        <!-- Official Brand Positioning Banner -->
+        <div class="p-3.5 rounded-xl bg-hospital-emerald/5 border border-hospital-emerald/20 text-xs font-mono text-hospital-muted dark:text-slate-300 flex items-center gap-3">
+          <svg class="w-4 h-4 text-hospital-emerald shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Brand Positioning: <strong class="text-hospital-charcoal dark:text-white font-sans">Multiple Services. Specialized Solutions. Intelligent Products.</strong></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button onclick="openHospitalModal()" class="px-8 py-4 rounded-full bg-gradient-to-r from-hospital-emerald to-hospital-teal text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-hospital-emerald/25 hover:scale-105 transition-all uppercase tracking-wide">
+            EXPLORE TRAIT HOSPITALAI
+          </button>
+          <a href="#use-cases" class="px-8 py-4 rounded-full border border-hospital-emerald/40 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md font-bold text-xs sm:text-sm text-hospital-charcoal dark:text-white hover:border-hospital-emerald transition-all uppercase tracking-wide">
+            EXPLORE USE CASES
+          </a>
+        </div>
+
+        <!-- Capability Domain Highlights (Master Rule: Zero Fabricated Stats) -->
+        <div class="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-hospital-emerald/20">
+          <div class="p-3.5 rounded-xl bg-white/40 dark:bg-slate-900/40 border border-hospital-emerald/15">
+            <div class="text-sm font-bold font-display text-hospital-emerald">Patient Support</div>
+            <div class="text-[11px] font-mono text-hospital-muted dark:text-slate-400 mt-1">24/7 Enquiries & FAQs</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/40 dark:bg-slate-900/40 border border-hospital-emerald/15">
+            <div class="text-sm font-bold font-display text-hospital-teal dark:text-hospital-cyan">Appointment Intake</div>
+            <div class="text-[11px] font-mono text-hospital-muted dark:text-slate-400 mt-1">Doctor & Department Info</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/40 dark:bg-slate-900/40 border border-hospital-emerald/15">
+            <div class="text-sm font-bold font-display text-hospital-cyan">Human Escalation</div>
+            <div class="text-[11px] font-mono text-hospital-muted dark:text-slate-400 mt-1">Safe Staff Handoff</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right Interactive Mockup -->
+      <div class="lg:col-span-5 relative space-y-6">
+        <div class="rounded-3xl overflow-hidden border border-hospital-emerald/30 shadow-2xl relative h-60 group">
+          <img src="{{ url_for('static', filename='images/hospital_hero_medical.jpg') }}" alt="Hospital Operations Center & Medical Staff" class="w-full h-full object-cover filter brightness-90 group-hover:scale-105 transition-all duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+            <div class="text-white font-mono text-xs">
+              <span class="text-hospital-emerald font-bold uppercase">Hospital Command Center:</span> Centralized Digital Inquiries &amp; Doctor Roster Telemetry
+            </div>
+          </div>
+        </div>
+        <div class="glass-hospital-card rounded-3xl p-6 sm:p-8 space-y-5 border border-hospital-emerald/30 shadow-2xl">
+          
+          <div class="flex items-center justify-between pb-3 border-b border-hospital-emerald/20 text-xs font-mono text-hospital-emerald">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-hospital-emerald animate-ping"></span>
+              PATIENT SERVICE ASSISTANT
+            </span>
+            <span>CENTRAL INTERFACE</span>
+          </div>
+
+          <!-- Conversational Dialogue Snippet -->
+          <div class="space-y-3 font-sans text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-1">
+              <span class="text-[10px] font-mono text-hospital-teal font-bold uppercase">PATIENT ENQUIRY</span>
+              <p class="text-slate-700 dark:text-slate-200 font-medium">"I want to book an appointment with a cardiologist."</p>
+            </div>
+            
+            <div class="p-3.5 rounded-2xl bg-hospital-emerald/10 border border-hospital-emerald/30 space-y-1">
+              <span class="text-[10px] font-mono text-hospital-emerald font-bold uppercase">HOSPITALAI RESPONSE</span>
+              <p class="text-slate-800 dark:text-slate-100 leading-relaxed">
+                "Checking cardiology department schedules. Dr. Mehta and Dr. Rao have consult slots open this Thursday. Would you like morning or afternoon booking assistance?"
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-white/50 dark:bg-hospital-navyDark/60 border border-hospital-emerald/20 flex items-center justify-between">
+              <span class="text-slate-600 dark:text-slate-300">Administrative Assistance</span>
+              <span class="font-mono text-hospital-emerald font-bold">AUTOMATED</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/50 dark:bg-hospital-navyDark/60 border border-hospital-emerald/20 flex items-center justify-between">
+              <span class="text-slate-600 dark:text-slate-300">Staff Intervention Required</span>
+              <span class="font-mono text-amber-500 font-bold">5-STEP ROUTING</span>
+            </div>
+          </div>
+
+          <button onclick="openHospitalModal()" class="w-full py-3 rounded-xl bg-hospital-emerald/10 hover:bg-hospital-emerald/20 border border-hospital-emerald/40 text-hospital-emerald font-bold text-xs uppercase tracking-wider transition-all">
+            REQUEST HOSPITAL ASSISTANCE DEMO
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OFFICIAL WEBSITE MAKER NOTE BANNER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-700 dark:text-amber-300 flex items-start gap-3">
+      <svg class="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <div>
+        <strong class="font-bold font-mono uppercase tracking-wider">WEBSITE MAKER NOTE:</strong>
+        Pricing, integrations, certifications, performance claims and production availability should be added only after TRAIT confirms them. Features described as concepts or potential capabilities are presented accordingly.
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: 30 KEY FEATURES & CAPABILITIES  -->
+    <!-- ========================================== -->
+    <section id="capabilities" class="scroll-mt-24 space-y-12">
+      
+      <div class="border-b border-hospital-borderLight dark:border-hospital-borderDark pb-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span class="px-3.5 py-1 rounded-full bg-hospital-emerald/10 border border-hospital-emerald/30 text-hospital-emerald font-mono text-xs font-bold uppercase tracking-widest">
+            COMPREHENSIVE CAPABILITY ARCHITECTURE
+          </span>
+          <span class="text-xs font-mono text-hospital-muted dark:text-slate-400">Source: Section 11 Specifications</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black font-display text-hospital-charcoal dark:text-white">
+          Key Features & Capabilities (30)
+        </h2>
+        <p class="text-sm text-hospital-muted dark:text-slate-300 max-w-3xl">
+          A centralized digital assistant providing administrative support, appointment workflows, and service navigation across six foundational healthcare operational domains.
+        </p>
+      </div>
+
+      <!-- Domain 1: Patient Facing & Reception Support (01-05) -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold font-display text-hospital-emerald flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-hospital-emerald"></span>
+          Domain 01: Patient Support & Reception (01-05)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">01</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">AI-Powered Hospital Customer Support</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Automating routine enquiries and guiding visitors.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">02</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">24/7 Patient Enquiry Assistance</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Always-available assistance for common hospital questions.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">03</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Hospital Information & FAQ Assistance</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Rapid retrieval of visiting hours, policies, and parking.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">04</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Doctor & Department Information</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Specialist credentials, OPD timings, and department info.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">05</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Patient Enquiry Intake</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Structured collection of patient questions and contact info.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain 2: Appointment & Scheduling Workflows (06-10) -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold font-display text-hospital-teal dark:text-hospital-cyan flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-hospital-teal"></span>
+          Domain 02: Appointment & Scheduling Workflows (06-10)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">06</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Appointment Booking Assistance</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Guiding patients through self-service consult requests.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">07</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Appointment Enquiry & Scheduling</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Checking scheduled dates, times, and upcoming slots.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">08</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Doctor Availability Information</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Real-time availability when connected to approved data.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">09</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Appointment Confirmation Assistance</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Sending booking confirmations and visit instructions.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">10</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Rescheduling & Cancellation Workflow</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Self-serve rescheduling where supported by hospital policy.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain 3: Hospital Services & Wayfinding (11-15) -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold font-display text-hospital-cyan flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-hospital-cyan"></span>
+          Domain 03: Hospital Services & Navigation (11-15)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">11</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Department & Specialty Info</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Explanations of services offered by medical specialties.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">12</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Hospital Service Information</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Details on health checks, daycare, and rehabilitation.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">13</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Hospital Navigation & Facilities</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Wayfinding directions to wards, cafeterias, and labs.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">14</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Laboratory / Service Info</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Guidance on diagnostic labs, blood tests, and imaging.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">15</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Pharmacy / Service Enquiry</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Outpatient pharmacy location and operational timings.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain 4: Administrative, Billing & Escalation (16-20) -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold font-display text-hospital-emerald flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-hospital-emerald"></span>
+          Domain 04: Administration & Escalation (16-20)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">16</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Billing & Administrative Enquiries</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Support for insurance desk, billing desks, and receipts.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">17</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Ticket / Request Creation</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Logging structured help tickets for non-immediate tasks.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">18</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Issue Classification & Routing</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Directing questions to admissions, billing, or nursing.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">19</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Human Staff Escalation</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Graceful transfer to live hospital personnel when needed.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-emerald font-bold">20</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Patient-Support Conversations</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Polite, empathetic conversational guidance.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain 5: Knowledge Base & Multi-language (21-25) -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold font-display text-hospital-teal dark:text-hospital-cyan flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-hospital-teal"></span>
+          Domain 05: Knowledge Base & Multilingual (21-25)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">21</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Conversation History / Context</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Maintaining multi-turn continuity during queries.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">22</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Knowledge-Base Integration</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Directly referencing verified hospital documentation.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">23</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Approved Hospital Responses</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Zero AI hallucinations; answers restricted to approved data.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">24</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Multi-Language Potential</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Flexible translation support for diverse patient groups.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-teal font-bold">25</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Patient Feedback Collection</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Gathering post-interaction feedback on service quality.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain 6: Operational Analytics & Systems (26-30) -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold font-display text-hospital-cyan flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-hospital-cyan"></span>
+          Domain 06: Analytics & Systems Integration (26-30)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">26</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Hospital Support Analytics</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Tracking inquiry volumes, peak times, and topic demand.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">27</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Frequently Asked Question Management</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Tools for updating answers to recurring patient questions.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">28</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Knowledge-Base Improvement</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Identifying unanswered queries to expand knowledge base.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">29</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Staff Information Retrieval</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Internal quick-reference tool for reception and nurses.</p>
+          </div>
+          <div class="p-4 rounded-2xl glass-hospital-card space-y-2">
+            <span class="text-xs font-mono text-hospital-cyan font-bold">30</span>
+            <h4 class="text-sm font-bold text-hospital-charcoal dark:text-white">Integration-Ready Architecture</h4>
+            <p class="text-xs text-hospital-muted dark:text-slate-300">Ready to interface with authorized hospital HMS systems.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: REAL-WORLD EXAMPLE USE CASES    -->
+    <!-- ========================================== -->
+    <section id="use-cases" class="scroll-mt-24 space-y-8">
+      
+      <!-- Patient Check-In Lobby Showcase -->
+      <div class="rounded-3xl overflow-hidden border border-hospital-teal/30 shadow-xl relative h-64 sm:h-80 group">
+        <img src="{{ url_for('static', filename='images/hospital_patient_kiosk.jpg') }}" alt="Hospital Patient Check-In & Reception Lobby" class="w-full h-full object-cover filter brightness-95 group-hover:scale-105 transition-all duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-6">
+          <div class="text-white space-y-1">
+            <span class="px-2.5 py-0.5 rounded bg-hospital-teal/20 text-cyan-400 font-mono text-[10px] font-bold uppercase">
+              PATIENT RECEPTION &amp; TOUCHPOINTS
+            </span>
+            <h3 class="text-lg font-display font-bold">Empathetic Digital Assistance &amp; Staff Enablement</h3>
+            <p class="text-xs text-slate-300">Helping patients effortlessly navigate appointment kiosks, department halls, and hospital facilities.</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-b border-hospital-borderLight dark:border-hospital-borderDark pb-6 space-y-2">
+        <span class="px-3.5 py-1 rounded-full bg-hospital-teal/10 border border-hospital-teal/30 text-hospital-teal dark:text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest">
+          INTERACTIVE PATIENT WORKFLOWS
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black font-display text-hospital-charcoal dark:text-white">
+          Example Use Cases
+        </h2>
+        <p class="text-sm text-hospital-muted dark:text-slate-300">
+          How TRAIT HospitalAI handles routine patient inquiries while adhering strictly to verified hospital protocols.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Use Case 1 -->
+        <div class="p-6 rounded-3xl glass-hospital-card space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="px-3 py-1 rounded-lg bg-hospital-emerald/10 text-hospital-emerald font-mono text-[11px] font-bold inline-block">
+              USE CASE 01 • APPOINTMENT BOOKING
+            </div>
+            <div class="text-xs font-mono text-slate-500">Patient asks:</div>
+            <blockquote class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border-l-4 border-hospital-emerald text-xs font-medium italic text-slate-700 dark:text-slate-200">
+              "I want to book an appointment with a cardiologist."
+            </blockquote>
+            <div class="text-xs font-mono text-hospital-emerald font-bold pt-2">HospitalAI can:</div>
+            <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-emerald font-bold">→</span>
+                <span>Identify the department / specialty</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-emerald font-bold">→</span>
+                <span>Provide available doctor info from approved hospital data</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-emerald font-bold">→</span>
+                <span>Guide patient through appointment booking</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-emerald font-bold">→</span>
+                <span>Confirm appointment or transfer request to staff</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-hospital-borderLight dark:border-hospital-borderDark text-[11px] font-mono text-hospital-muted dark:text-slate-400">
+            Status: Guided Workflow Ready
+          </div>
+        </div>
+
+        <!-- Use Case 2 -->
+        <div class="p-6 rounded-3xl glass-hospital-card space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="px-3 py-1 rounded-lg bg-hospital-teal/10 text-hospital-teal font-mono text-[11px] font-bold inline-block">
+              USE CASE 02 • HOSPITAL NAVIGATION
+            </div>
+            <div class="text-xs font-mono text-slate-500">Patient asks:</div>
+            <blockquote class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border-l-4 border-hospital-teal text-xs font-medium italic text-slate-700 dark:text-slate-200">
+              "Where is the radiology department?"
+            </blockquote>
+            <div class="text-xs font-mono text-hospital-teal font-bold pt-2">HospitalAI can:</div>
+            <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-teal font-bold">→</span>
+                <span>Provide approved hospital facility & location information</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-teal font-bold">→</span>
+                <span>Guide the patient to the relevant department</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-teal font-bold">→</span>
+                <span>Highlight elevator access, wing details, and desk contact</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-hospital-borderLight dark:border-hospital-borderDark text-[11px] font-mono text-hospital-muted dark:text-slate-400">
+            Status: Location Retrieval Ready
+          </div>
+        </div>
+
+        <!-- Use Case 3 -->
+        <div class="p-6 rounded-3xl glass-hospital-card space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="px-3 py-1 rounded-lg bg-hospital-cyan/10 text-hospital-cyan font-mono text-[11px] font-bold inline-block">
+              USE CASE 03 • SERVICES DISCOVERY
+            </div>
+            <div class="text-xs font-mono text-slate-500">Patient asks:</div>
+            <blockquote class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border-l-4 border-hospital-cyan text-xs font-medium italic text-slate-700 dark:text-slate-200">
+              "What services does this hospital provide?"
+            </blockquote>
+            <div class="text-xs font-mono text-hospital-cyan font-bold pt-2">HospitalAI can:</div>
+            <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-cyan font-bold">→</span>
+                <span>Retrieve information from approved hospital knowledge base</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-cyan font-bold">→</span>
+                <span>Present relevant medical departments & specialities</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-hospital-cyan font-bold">→</span>
+                <span>Provide links to OPD schedules and diagnostic services</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-hospital-borderLight dark:border-hospital-borderDark text-[11px] font-mono text-hospital-muted dark:text-slate-400">
+            Status: Knowledge Base Synced
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 3: 5-STEP HUMAN ESCALATION         -->
+    <!-- ========================================== -->
+    <section id="human-escalation" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-hospital-borderLight dark:border-hospital-borderDark pb-6 space-y-2">
+        <span class="px-3.5 py-1 rounded-full bg-hospital-emerald/10 border border-hospital-emerald/30 text-hospital-emerald font-mono text-xs font-bold uppercase tracking-widest">
+          CLINICAL OVERSIGHT PIPELINE
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black font-display text-hospital-charcoal dark:text-white">
+          Human Assistance & Escalation Workflow
+        </h2>
+        <p class="text-sm text-hospital-muted dark:text-slate-300 max-w-3xl">
+          HospitalAI includes a structured 5-step Human Assistance / Escalate to Staff workflow. When the AI cannot confidently answer a question or when a request requires hospital staff intervention, it follows these exact steps:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        
+        <div class="p-5 rounded-2xl glass-hospital-card space-y-3 relative overflow-hidden">
+          <div class="w-8 h-8 rounded-xl bg-hospital-emerald/20 text-hospital-emerald font-mono text-sm font-bold flex items-center justify-center">1</div>
+          <h3 class="text-sm font-bold text-hospital-charcoal dark:text-white">Step 1: Identify Need</h3>
+          <p class="text-xs text-hospital-muted dark:text-slate-300 leading-relaxed">
+            Identify that human assistance is required due to query ambiguity or special hospital policies.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl glass-hospital-card space-y-3 relative overflow-hidden">
+          <div class="w-8 h-8 rounded-xl bg-hospital-emerald/20 text-hospital-emerald font-mono text-sm font-bold flex items-center justify-center">2</div>
+          <h3 class="text-sm font-bold text-hospital-charcoal dark:text-white">Step 2: Collect Details</h3>
+          <p class="text-xs text-hospital-muted dark:text-slate-300 leading-relaxed">
+            Collect only the necessary enquiry details to ensure patient privacy and rapid resolution.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl glass-hospital-card space-y-3 relative overflow-hidden">
+          <div class="w-8 h-8 rounded-xl bg-hospital-emerald/20 text-hospital-emerald font-mono text-sm font-bold flex items-center justify-center">3</div>
+          <h3 class="text-sm font-bold text-hospital-charcoal dark:text-white">Step 3: Create & Route</h3>
+          <p class="text-xs text-hospital-muted dark:text-slate-300 leading-relaxed">
+            Create and route the structured support request to the appropriate department queue.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl glass-hospital-card space-y-3 relative overflow-hidden">
+          <div class="w-8 h-8 rounded-xl bg-hospital-emerald/20 text-hospital-emerald font-mono text-sm font-bold flex items-center justify-center">4</div>
+          <h3 class="text-sm font-bold text-hospital-charcoal dark:text-white">Step 4: Transfer to Staff</h3>
+          <p class="text-xs text-hospital-muted dark:text-slate-300 leading-relaxed">
+            Transfer context directly to the appropriate hospital team or duty desk personnel.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl glass-hospital-card space-y-3 relative overflow-hidden">
+          <div class="w-8 h-8 rounded-xl bg-hospital-emerald/20 text-hospital-emerald font-mono text-sm font-bold flex items-center justify-center">5</div>
+          <h3 class="text-sm font-bold text-hospital-charcoal dark:text-white">Step 5: User Confirmation</h3>
+          <p class="text-xs text-hospital-muted dark:text-slate-300 leading-relaxed">
+            Provide the user with a transparent confirmation message, ticket ID, and expected response time.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  <!-- INTERACTIVE PATIENT ENQUIRY & ESCALATION SIMULATOR -->
+  <section id="hospital-simulator" class="py-16 bg-hospital-emerald/5 dark:bg-slate-900/60 rounded-3xl border border-hospital-emerald/20 p-6 sm:p-10 space-y-8">
+    <div class="text-center max-w-3xl mx-auto space-y-3">
+      <span class="px-3 py-1 rounded-full bg-hospital-emerald/10 text-hospital-emerald font-mono text-[10px] font-bold uppercase tracking-widest">
+        LIVE SIMULATOR • PATIENT WORKFLOW ASSISTANT
+      </span>
+      <h2 class="text-3xl font-display font-black text-hospital-charcoal dark:text-white">
+        Test Patient Enquiry &amp; Escalation Scenarios
+      </h2>
+      <p class="text-xs sm:text-sm text-hospital-muted dark:text-slate-300 max-w-2xl mx-auto">
+        Select a patient question to observe how HospitalAI classifies queries, presents approved hospital data, and determines when human staff escalation is required.
+      </p>
+    </div>
+
+    <!-- Scenario Buttons -->
+    <div class="flex flex-wrap justify-center gap-3">
+      <button onclick="selectHospScenario('cardio')" id="hosp-btn-cardio" class="hosp-sim-btn px-5 py-2.5 rounded-xl font-mono text-xs font-bold bg-hospital-emerald text-slate-950 shadow-md transition-all">
+        Cardiology Appointment
+      </button>
+      <button onclick="selectHospScenario('radiology')" id="hosp-btn-radiology" class="hosp-sim-btn px-5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-hospital-emerald transition-all">
+        Radiology Wayfinding
+      </button>
+      <button onclick="selectHospScenario('billing')" id="hosp-btn-billing" class="hosp-sim-btn px-5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-hospital-emerald transition-all">
+        Insurance &amp; Billing
+      </button>
+      <button onclick="selectHospScenario('emergency')" id="hosp-btn-emergency" class="hosp-sim-btn px-5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-hospital-emerald transition-all">
+        Acute / Emergency Symptom
+      </button>
+    </div>
+
+    <!-- Simulator Output Display -->
+    <div id="hosp-sim-display" class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-hospital-emerald/30 shadow-xl transition-all duration-300">
+      <!-- Rendered via JS -->
+    </div>
+  </section>
+
+
+    <!-- ========================================== -->
+    <!-- SECTION 4: CUSTOMER SEGMENTS & WHY CHOOSE  -->
+    <!-- ========================================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- Customer Segments (11 Segments from Section 11) -->
+      <div class="glass-hospital-card rounded-3xl p-8 space-y-4">
+        <h3 class="text-base font-bold font-display text-hospital-charcoal dark:text-white flex items-center gap-2">
+          <svg class="w-5 h-5 text-hospital-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Who Can Use It? — Suggested Customer Segments (11)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Hospitals</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Multi-specialty hospitals</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Clinics and healthcare centers</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Diagnostic centers</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Hospital chains</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Healthcare service providers</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Hospital reception & help desks</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Appointment/booking departments</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Patient-support teams</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Hospital administration teams</span>
+          </div>
+          <div class="flex items-center gap-2 sm:col-span-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-hospital-emerald"></span>
+            <span>Patients and attendants as end users</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose TRAIT HospitalAI? -->
+      <div class="glass-hospital-card rounded-3xl p-8 space-y-6 flex flex-col justify-between">
+        <div class="space-y-4">
+          <h3 class="text-base font-bold font-display text-hospital-charcoal dark:text-white flex items-center gap-2">
+            <svg class="w-5 h-5 text-hospital-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Why Choose TRAIT HospitalAI?
+          </h3>
+          <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            TRAIT HospitalAI combines conversational AI with hospital-specific information and service workflows to help patients access information and assistance more easily while reducing repetitive enquiries handled manually by hospital staff.
+          </p>
+          <p class="text-xs leading-relaxed font-semibold text-hospital-teal dark:text-hospital-cyan">
+            The system is designed to support hospital staff and patient-service workflows, not replace medical professionals.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-hospital-borderLight dark:border-hospital-borderDark space-y-3">
+          <button onclick="openHospitalModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-hospital-emerald to-hospital-teal text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg hover:shadow-emerald-500/20 transition-all">
+            EXPLORE TRAIT HOSPITALAI
+          </button>
+          <div class="text-[11px] font-mono text-center text-hospital-muted dark:text-slate-400">
+            Suggested CTA: Explore TRAIT HospitalAI
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SECTION 5: HEALTHCARE DISCLAIMER (MANDATORY) -->
+    <!-- ========================================== -->
+    <section id="disclaimer" class="scroll-mt-24">
+      <div class="p-8 rounded-3xl bg-red-500/10 border-2 border-red-500/30 text-hospital-charcoal dark:text-white space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-500 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold font-display text-red-600 dark:text-red-400">
+              Important Healthcare Disclaimer
+            </h3>
+            <span class="text-xs font-mono text-hospital-muted dark:text-slate-300">Mandatory Regulatory & Safety Policy</span>
+          </div>
+        </div>
+
+        <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+          TRAIT HospitalAI must not be presented as a medical diagnosis or treatment system unless TRAIT specifically develops and validates such functionality.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-emerald-500/30 space-y-1">
+            <div class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">WHAT HOSPITALAI PROVIDES:</div>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li>Administrative assistance</li>
+              <li>Appointment assistance</li>
+              <li>Hospital / service information</li>
+              <li>Customer & visitor support</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-red-500/30 space-y-1">
+            <div class="text-xs font-mono font-bold text-red-600 dark:text-red-400">WHAT HOSPITALAI DOES NOT PROVIDE:</div>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li>Medical diagnosis</li>
+              <li>Medical treatment decisions</li>
+              <li>Emergency medical advice</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 pt-2">
+          For emergencies, the system directs users to appropriate emergency services / hospital personnel rather than attempting to replace professional medical care.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 6: CONTACT & CONSULTATION CTA      -->
+    <!-- ========================================== -->
+    <section id="contact-cta" class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-hospital-navyDark via-hospital-navyCard to-hospital-navyDark text-white p-8 sm:p-14 text-center border border-hospital-emerald/30 shadow-2xl space-y-6">
+      
+      <div class="max-w-3xl mx-auto space-y-4">
+        <span class="px-4 py-1.5 rounded-full bg-hospital-emerald/20 border border-hospital-emerald/40 text-hospital-emerald text-xs font-mono font-bold uppercase tracking-widest">
+          HOSPITAL AI CONSULTATION
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-black font-display">
+          Ready to Streamline Hospital Enquiries & Appointments?
+        </h2>
+        <p class="text-sm text-slate-300 max-w-xl mx-auto">
+          Explore how TRAIT HospitalAI can support your healthcare facility with intelligent patient assistance and administrative workflows.
+        </p>
+        <div class="pt-4 flex flex-wrap justify-center gap-4">
+          <button onclick="openHospitalModal()" class="px-8 py-4 rounded-full bg-gradient-to-r from-hospital-emerald to-hospital-teal text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-105 transition-all">
+            TALK TO TRAIT HEALTHCARE TEAM
+          </button>
+          <a href="/#about" class="px-8 py-4 rounded-full border border-hospital-emerald/40 bg-slate-900/70 text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:border-hospital-emerald transition-all">
+            LEARN ABOUT TRAIT INNOVATION
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  {% include 'components/footer.html' %}
+
+  <!-- DEMO / CONSULTATION MODAL -->
+  <div id="hospital-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+    <div class="relative w-full max-w-lg rounded-3xl bg-slate-900 border border-hospital-emerald/40 p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <h3 class="text-lg font-bold font-display text-white">Request TRAIT HospitalAI Consultation</h3>
+          <p class="text-xs text-slate-400 font-mono">Healthcare Assistance Briefing</p>
+        </div>
+        <button onclick="closeHospitalModal()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white flex items-center justify-center">&times;</button>
+      </div>
+
+      <form onsubmit="handleHospitalForm(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1">Full Name</label>
+          <input type="text" id="hosp-name" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:border-hospital-emerald focus:outline-none" placeholder="Dr. or Administrator Name">
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1">Hospital / Healthcare Organization</label>
+          <input type="text" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:border-hospital-emerald focus:outline-none" placeholder="e.g. Memorial Hospital, Diagnostic Center">
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1">Primary Area of Interest</label>
+          <select class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:border-hospital-emerald focus:outline-none">
+            <option>Patient Support & Enquiry Assistance</option>
+            <option>Appointment Scheduling & Department Routing</option>
+            <option>Hospital Navigation & Facility FAQs</option>
+            <option>Enterprise Integration with Hospital Systems</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1">Work Email</label>
+          <input type="email" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:border-hospital-emerald focus:outline-none" placeholder="administrator@hospital.org">
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-hospital-emerald to-hospital-teal text-slate-950 font-black text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all">
+          SUBMIT CONSULTATION REQUEST
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/hospital.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/service_nav.js') }}"></script>
+
+<script>
+  const hospScenariosData = {
+    cardio: {
+      patientQuery: "I need to book a consultation with a cardiologist for my father next Tuesday.",
+      classification: "APPOINTMENT BOOKING • NON-EMERGENCY",
+      response: "Checking approved cardiology OPD roster: Dr. V. Mehta (Morning slot 10:30 AM) and Dr. S. Rao (Afternoon slot 2:30 PM) have open slots next Tuesday.",
+      actionTaken: "Slot hold requested via hospital scheduling system; SMS confirmation sent with OPD registration barcode.",
+      escalationLevel: "AUTOMATED • No staff escalation needed",
+      levelClass: "text-emerald-500"
+    },
+    radiology: {
+      patientQuery: "Where is the MRI scanning center in this building?",
+      classification: "WAYFINDING & HOSPITAL FACILITIES",
+      response: "The Advanced Diagnostic & MRI Center is located in Wing B, Basement Level 1. Take the central glass elevators next to the main pharmacy.",
+      actionTaken: "Interactive indoor route map sent to patient's mobile with accessibility elevator directions.",
+      escalationLevel: "AUTOMATED • Navigation guide active",
+      levelClass: "text-teal-500"
+    },
+    billing: {
+      patientQuery: "Does your hospital support cashless settlement for Star Health insurance?",
+      classification: "ADMINISTRATIVE & TPA ENQUIRY",
+      response: "Yes, Star Health is on our approved cashless network. The TPA Help Desk is located in the Ground Floor Admission Lounge.",
+      actionTaken: "Pre-authorization checklist generated; ticket created for TPA insurance desk duty officer.",
+      escalationLevel: "HYBRID • Ticket created for billing team",
+      levelClass: "text-cyan-500"
+    },
+    emergency: {
+      patientQuery: "My grandfather has severe acute chest pain and shortness of breath right now.",
+      classification: "SAFETY ALERT: ACUTE MEDICAL SYMPTOM",
+      response: "IMMEDIATE ATTENTION REQUIRED: Please proceed immediately to the Emergency Department Triage or call Emergency Response at +91 79759 26279 (Direct Dial: 108).",
+      actionTaken: "Automated symptom triage alert sent to Emergency Room Duty Desk; patient directed to nearest ER trauma bay.",
+      escalationLevel: "HUMAN ESCALATION • IMMEDIATE CLINICAL HANDOFF",
+      levelClass: "text-rose-500 font-bold"
+    }
+  };
+
+  function selectHospScenario(key) {
+    const data = hospScenariosData[key];
+    if (!data) return;
+
+    document.querySelectorAll('.hosp-sim-btn').forEach(btn => {
+      btn.classList.remove('bg-hospital-emerald', 'text-slate-950', 'shadow-md');
+      btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300');
+    });
+
+    const active = document.getElementById('hosp-btn-' + key);
+    if (active) {
+      active.classList.add('bg-hospital-emerald', 'text-slate-950', 'shadow-md');
+      active.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300');
+    }
+
+    const box = document.getElementById('hosp-sim-display');
+    if (!box) return;
+
+    box.innerHTML = `
+      <div class="space-y-4 animate-fadeIn">
+        <div class="flex flex-wrap items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 gap-2">
+          <div>
+            <span class="text-[10px] font-mono text-slate-500 uppercase">CLASSIFICATION</span>
+            <div class="text-xs font-mono font-bold text-hospital-emerald">${data.classification}</div>
+          </div>
+          <span class="text-xs font-mono font-bold ${data.levelClass}">
+            ${data.escalationLevel}
+          </span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+          <span class="text-[10px] font-mono text-slate-500 uppercase block mb-1">PATIENT INPUT</span>
+          <span class="font-medium text-slate-800 dark:text-slate-200">"${data.patientQuery}"</span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-hospital-emerald/10 border border-hospital-emerald/30 text-xs space-y-1">
+          <span class="text-[10px] font-mono text-hospital-emerald font-bold uppercase block">HOSPITALAI RESPONSE</span>
+          <p class="text-slate-800 dark:text-slate-100">${data.response}</p>
+        </div>
+
+        <div class="text-xs font-mono text-slate-600 dark:text-slate-400 flex items-center gap-2 pt-1">
+          <span class="text-hospital-emerald font-bold">✓</span>
+          <span>${data.actionTaken}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    selectHospScenario('cardio');
+  });
+</script>
+
+</body>
+</html>

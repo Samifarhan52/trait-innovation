@@ -1,0 +1,653 @@
+<!-- TRAIT Innovation Intro Sequence -->
+
+<div id="trait-entry-overlay" class="trait-reveal-overlay" role="dialog" aria-modal="true" aria-label="Trait Innovation Intro">
+  <!-- Intro overlay styles -->
+  <style>
+    .trait-reveal-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 999999 !important;
+      background: radial-gradient(circle at 50% 48%, #07122a 0%, #030816 48%, #010309 100%) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      overflow: hidden !important;
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-select: none;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s ease;
+      will-change: opacity, transform, filter;
+    }
+
+    .trait-reveal-overlay.trait-reveal-exit {
+      opacity: 0 !important;
+      transform: scale(1.08) !important;
+      filter: blur(8px) !important;
+      pointer-events: none !important;
+    }
+
+    /* Ambient 3D Cyber Perspective Grid Floor */
+    .trait-reveal-grid-floor {
+      position: absolute;
+      bottom: -40%;
+      left: -20%;
+      width: 140%;
+      height: 80%;
+      background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 255, 0.12) 1px, transparent 1px);
+      background-size: 50px 50px;
+      transform: perspective(600px) rotateX(76deg);
+      transform-origin: center bottom;
+      mask-image: radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0.85) 0%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0.85) 0%, transparent 75%);
+      animation: traitGridFloat 8s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes traitGridFloat {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 50px; }
+    }
+
+    /* Radial Ambient Nebula Glow */
+    .trait-reveal-nebula {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(90vw, 650px);
+      height: min(90vw, 650px);
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.16) 0%, rgba(245, 158, 11, 0.10) 35%, transparent 70%);
+      filter: blur(50px);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      animation: traitNebulaPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes traitNebulaPulse {
+      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+      100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.95; }
+    }
+
+    /* Skip Intro Button */
+    .trait-reveal-skip-btn {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #FDE047;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 10px rgba(234, 179, 8, 0.15);
+      transition: all 0.25s ease;
+    }
+
+    .trait-reveal-skip-btn:hover {
+      background: rgba(234, 179, 8, 0.18);
+      border-color: #FACC15;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 25px rgba(234, 179, 8, 0.35);
+    }
+
+    /* 3D Main Scene Stage */
+    .trait-reveal-stage {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+      padding: 1.5rem;
+      max-width: 95vw;
+    }
+
+    /* 3D LOGO CONTAINER */
+    .trait-reveal-logo-wrapper {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      /* Phase 1: Logo 3D Swoop In (0.0s - 1.35s) followed by smooth floating hover */
+      animation: traitLogo3DEnter 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+                 traitLogoHover 3.5s ease-in-out 1.35s infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 640px) {
+      .trait-reveal-logo-wrapper {
+        width: 155px;
+        height: 155px;
+      }
+    }
+
+    @keyframes traitLogo3DEnter {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) translateZ(-280px) rotateY(-65deg) rotateX(32deg) scale(0.32);
+        filter: blur(8px) brightness(1.8);
+      }
+      50% {
+        opacity: 0.95;
+        filter: blur(2px) brightness(1.3);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) translateZ(0) rotateY(0deg) rotateX(0deg) scale(1);
+        filter: blur(0px) brightness(1);
+      }
+    }
+
+    @keyframes traitLogoHover {
+      0% {
+        transform: perspective(1000px) translateZ(0) rotateY(-4deg) rotateX(3deg) translateY(0px);
+      }
+      100% {
+        transform: perspective(1000px) translateZ(16px) rotateY(5deg) rotateX(-3deg) translateY(-8px);
+      }
+    }
+
+    /* 3D ORBITAL ENERGY RINGS */
+    .trait-reveal-orbital-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform-style: preserve-3d;
+    }
+
+    .trait-reveal-ring-1 {
+      width: 180px;
+      height: 180px;
+      border: 1.5px solid rgba(234, 179, 8, 0.85);
+      box-shadow: 0 0 20px rgba(234, 179, 8, 0.6), inset 0 0 14px rgba(234, 179, 8, 0.35);
+      animation: traitRingRotate1 4.5s linear infinite;
+    }
+
+    @media (min-width: 640px) {
+      .trait-reveal-ring-1 {
+        width: 220px;
+        height: 220px;
+      }
+    }
+
+    @keyframes traitRingRotate1 {
+      0% {
+        transform: rotateX(72deg) rotateY(16deg) rotateZ(0deg);
+      }
+      100% {
+        transform: rotateX(72deg) rotateY(16deg) rotateZ(360deg);
+      }
+    }
+
+    .trait-reveal-ring-2 {
+      width: 195px;
+      height: 195px;
+      border: 1.2px dashed rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 22px rgba(234, 179, 8, 0.4);
+      animation: traitRingRotate2 6s linear infinite reverse;
+    }
+
+    @media (min-width: 640px) {
+      .trait-reveal-ring-2 {
+        width: 240px;
+        height: 240px;
+      }
+    }
+
+    @keyframes traitRingRotate2 {
+      0% {
+        transform: rotateX(62deg) rotateY(-34deg) rotateZ(0deg);
+      }
+      100% {
+        transform: rotateX(62deg) rotateY(-34deg) rotateZ(360deg);
+      }
+    }
+
+    /* SATELLITE QUANTUM BEAD ON RING 1 */
+    .trait-reveal-satellite {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #FACC15, 0 0 22px #EAB308;
+    }
+
+    /* QUANTUM SHOCKWAVE BURST (Triggers at 1.35s) */
+    .trait-reveal-shockwave {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.2);
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid rgba(234, 179, 8, 0.95);
+      box-shadow: 0 0 35px rgba(234, 179, 8, 0.9), inset 0 0 25px rgba(251, 191, 36, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      animation: traitShockwaveBurst 0.85s cubic-bezier(0.1, 0.8, 0.2, 1) 1.35s forwards;
+    }
+
+    @keyframes traitShockwaveBurst {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.3);
+      }
+      50% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.4);
+        border-width: 1px;
+      }
+    }
+
+    /* CENTER QUANTUM FLARE LIGHT BURST */
+    .trait-reveal-flare {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.2);
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, #FFFFFF 0%, rgba(250, 204, 21, 0.95) 35%, rgba(217, 119, 6, 0.5) 65%, transparent 80%);
+      border-radius: 50%;
+      filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      animation: traitFlareBurst 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.35s forwards;
+    }
+
+    @keyframes traitFlareBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+      40% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(2.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.8);
+      }
+    }
+
+    /* 3D OFFICIAL GOLD EMBLEM */
+    .trait-reveal-emblem-core {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .trait-reveal-emblem-img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 25px rgba(234, 179, 8, 0.8)) drop-shadow(0 0 45px rgba(250, 204, 21, 0.5));
+      transform-style: preserve-3d;
+      will-change: transform, filter;
+    }
+
+    @media (min-width: 640px) {
+      .trait-reveal-emblem-img {
+        width: 135px;
+        height: 135px;
+      }
+    }
+
+    /* =========================================================================
+       PHASE 2: BRAND TYPOGRAPHY REVEAL ("TRAIT INNOVATION")
+       Triggers right after logo apex & shockwave at 1.6s
+       ========================================================================= */
+    .trait-reveal-typography {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      animation: traitTypeReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.6s forwards;
+      will-change: opacity, transform;
+    }
+
+    @media (min-width: 640px) {
+      .trait-reveal-typography {
+        margin-top: 2.25rem;
+      }
+    }
+
+    @keyframes traitTypeReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.94);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+      }
+    }
+
+    /* BRAND TITLE: EXPANDED TRAIT ACRONYM ("Trisha Revolutionary Artificial Intelligence Technology") */
+    .trait-reveal-title {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.15rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: 0.03em;
+      text-transform: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3em 0.55em;
+      max-width: min(92vw, 920px);
+      margin: 0 auto;
+      padding: 0;
+      text-align: center;
+    }
+
+    .trait-reveal-word {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    /* ACRONYM INITIALS (T - R - A - I - T): 24K Luxury Gold with Shimmer */
+    .trait-initial {
+      font-weight: 900;
+      font-size: 1.18em;
+      background: linear-gradient(90deg, #EAB308 0%, #FDE047 25%, #FFFBEB 50%, #F59E0B 75%, #EAB308 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(234, 179, 8, 0.9)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.55));
+      animation: traitInitialShimmer 3s linear infinite 1.6s;
+      margin-right: 0.02em;
+    }
+
+    @keyframes traitInitialShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* WORD REST: Polished Platinum Silver & Brilliant White */
+    .trait-rest {
+      font-weight: 750;
+      background: linear-gradient(180deg, #FFFFFF 15%, #F8FAFC 60%, #E2E8F0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.5));
+      letter-spacing: 0.01em;
+    }
+
+    /* HORIZONTAL GOLD LASER EXPANSION LINE */
+    .trait-reveal-laser-line {
+      margin-top: 0.85rem;
+      margin-bottom: 0.75rem;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, transparent 0%, #D97706 20%, #FDE047 50%, #D97706 80%, transparent 100%);
+      box-shadow: 0 0 16px rgba(234, 179, 8, 0.85), 0 0 30px rgba(245, 158, 11, 0.45);
+      border-radius: 9999px;
+      position: relative;
+      animation: traitLaserExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.95s forwards;
+    }
+
+    @keyframes traitLaserExpand {
+      0% { width: 0; opacity: 0; }
+      100% { width: clamp(200px, 50vw, 420px); opacity: 1; }
+    }
+
+    /* TAGLINE: "BUILT TO THINK. DESIGNED TO TRANSFORM" */
+    .trait-reveal-tagline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.58rem, 2.1vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: clamp(0.18em, 0.6vw, 0.35em);
+      text-transform: uppercase;
+      color: rgba(254, 240, 138, 0.92);
+      text-shadow: 0 0 14px rgba(234, 179, 8, 0.5);
+      opacity: 0;
+      transform: translateY(8px);
+      animation: traitTaglineFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 2.15s forwards;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+
+    @keyframes traitTaglineFade {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .trait-reveal-dot {
+      color: #FACC15;
+      font-size: 0.7em;
+      filter: drop-shadow(0 0 8px #EAB308);
+    }
+  </style>
+
+  <!-- Ambient 3D Space Elements -->
+  <div class="trait-reveal-nebula" aria-hidden="true"></div>
+  <div class="trait-reveal-grid-floor" aria-hidden="true"></div>
+
+  <!-- Skip Intro Button (Instant Dismiss) -->
+  <button id="trait-skip-intro-btn" class="trait-reveal-skip-btn" type="button" aria-label="Skip Introduction">
+    <span>Skip</span>
+    <span class="trait-reveal-dot">✕</span>
+  </button>
+
+  <!-- 3D Entry Stage -->
+  <div class="trait-reveal-stage" id="trait-reveal-stage">
+    
+    <!-- 1. 3D Logo Assembly (First Element to Appear) -->
+    <div class="trait-reveal-logo-wrapper" id="trait-logo-assembly" aria-hidden="true">
+      
+      <!-- Quantum Shockwave Ring (Bursts at 1.35s) -->
+      <div class="trait-reveal-shockwave"></div>
+      
+      <!-- Center Light Flare Explosion -->
+      <div class="trait-reveal-flare"></div>
+
+      <!-- 3D Orbital Ring 1 (Rotates in 3D X/Y axes) -->
+      <div class="trait-reveal-orbital-ring trait-reveal-ring-1">
+        <div class="trait-reveal-satellite"></div>
+      </div>
+
+      <!-- 3D Orbital Ring 2 (Dashed Counter-Rotation) -->
+      <div class="trait-reveal-orbital-ring trait-reveal-ring-2"></div>
+
+      <!-- Official High-Resolution 3D Gold Hexagonal Emblem -->
+      <div class="trait-reveal-emblem-core">
+        <div class="absolute inset-0 bg-gradient-to-tr from-amber-500/35 via-yellow-400/25 to-amber-300/20 blur-2xl rounded-full pointer-events-none animate-pulse"></div>
+        <img src="{{ url_for('static', filename='assets/trait-emblem.png') }}?v=20261113" 
+             alt="TRAIT Innovation Official Emblem" 
+             class="trait-reveal-emblem-img select-none pointer-events-none" />
+      </div>
+    </div>
+
+    <!-- 2. Brand Typography Assembly (Reveals at 1.6s) -->
+    <div class="trait-reveal-typography" id="trait-text-assembly">
+      
+      <!-- Brand Abbreviation: Trisha Revolutionary Artificial Intelligence Technology -->
+      <h1 class="trait-reveal-title" aria-label="Trisha Revolutionary Artificial Intelligence Technology">
+        <span class="trait-reveal-word"><span class="trait-initial">T</span><span class="trait-rest">risha</span></span>
+        <span class="trait-reveal-word"><span class="trait-initial">R</span><span class="trait-rest">evolutionary</span></span>
+        <span class="trait-reveal-word"><span class="trait-initial">A</span><span class="trait-rest">rtificial</span></span>
+        <span class="trait-reveal-word"><span class="trait-initial">I</span><span class="trait-rest">ntelligence</span></span>
+        <span class="trait-reveal-word"><span class="trait-initial">T</span><span class="trait-rest">echnology</span></span>
+      </h1>
+
+      <!-- High-Tech Gold Laser Divider -->
+      <div class="trait-reveal-laser-line" aria-hidden="true"></div>
+
+      <!-- Tagline -->
+      <p class="trait-reveal-tagline">
+        <span>Built to Think</span>
+        <span class="trait-reveal-dot">◆</span>
+        <span>Designed to Transform</span>
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Intro Timeline Controller Script -->
+  <script>
+    (function initTraitEntryReveal() {
+      var overlay = document.getElementById('trait-entry-overlay');
+      if (!overlay) return;
+
+      var skipBtn = document.getElementById('trait-skip-intro-btn');
+      var isDismissed = false;
+
+      // Smooth Dismissal Function (Transitions into main page)
+      function dismissIntro() {
+        if (isDismissed) return;
+        isDismissed = true;
+
+        if (overlay) {
+          overlay.classList.add('trait-reveal-exit');
+
+          // Clean DOM removal at 550ms after smooth fade
+          setTimeout(function() {
+            try {
+              if (overlay.parentNode) {
+                overlay.parentNode.removeChild(overlay);
+              }
+            } catch (e) {}
+          }, 550);
+        }
+      }
+
+      // 1. Skip Button Click
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          dismissIntro();
+        });
+      }
+
+      // 2. Keyboard Accessibility (Escape or Space to Skip)
+      function onKeyDown(e) {
+        if (e.key === 'Escape' || e.key === ' ' || e.keyCode === 27 || e.keyCode === 32) {
+          dismissIntro();
+          window.removeEventListener('keydown', onKeyDown);
+        }
+      }
+      window.addEventListener('keydown', onKeyDown);
+
+      // 3. Web Audio Synthesizer (High-Tech Cinematic Acoustic Swell synced to 1.35s apex)
+      function triggerAcousticSwell() {
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          if (ctx.state === 'suspended') {
+            ctx.resume();
+          }
+
+          // Sub-bass resonance (40Hz -> 85Hz)
+          var osc1 = ctx.createOscillator();
+          var gain1 = ctx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(42, ctx.currentTime);
+          osc1.frequency.exponentialRampToValueAtTime(84, ctx.currentTime + 1.2);
+
+          gain1.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain1.gain.linearRampToValueAtTime(0.35, ctx.currentTime + 0.6);
+          gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2.4);
+
+          osc1.connect(gain1);
+          gain1.connect(ctx.destination);
+          osc1.start();
+          osc1.stop(ctx.currentTime + 2.5);
+
+          // Crystalline Shimmer Harmonic at 1.35s apex
+          setTimeout(function() {
+            try {
+              var osc2 = ctx.createOscillator();
+              var gain2 = ctx.createGain();
+              osc2.type = 'triangle';
+              osc2.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+              osc2.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.8); // C6
+
+              gain2.gain.setValueAtTime(0.001, ctx.currentTime);
+              gain2.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.25);
+              gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
+
+              osc2.connect(gain2);
+              gain2.connect(ctx.destination);
+              osc2.start();
+              osc2.stop(ctx.currentTime + 1.6);
+            } catch (err) {}
+          }, 1300);
+
+        } catch (e) {
+          // Autoplay restrictions safely caught
+        }
+      }
+
+      // Attempt subtle sound if interaction or permitted
+      try {
+        triggerAcousticSwell();
+      } catch (e) {}
+
+      // 4. TIMING: EXACT 5.0 SECONDS DURATION
+      // 0.0s - 1.35s: 3D Logo swoops into center with 3D depth, rotation & orbital rings
+      // 1.35s - 1.6s: Quantum flare & shockwave pulse
+      // 1.6s - 3.2s: "TRAIT INNOVATION" brand text reveals with cyber shimmer & laser expand
+      // 3.2s - 4.75s: Brand holding stage (user absorbs logo & identity)
+      // 4.75s: Smooth exit transition begins
+      // 5.3s: Full DOM cleanup & website active
+      var mainSequenceTimer = setTimeout(function() {
+        dismissIntro();
+      }, 4750);
+
+      // Hard safety timer at 5.5s max (guarantees intro never blocks UX under any condition)
+      setTimeout(function() {
+        dismissIntro();
+      }, 5500);
+
+    })();
+  </script>
+</div>
